@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-02-11 22:36'
-updated_date: '2026-02-21 15:27'
+updated_date: '2026-04-19 02:02'
 labels:
   - tui
   - testing
@@ -16,6 +16,7 @@ dependencies: []
 references:
   - 'https://github.com/MrLesk/Backlog.md/issues/457'
 priority: high
+ordinal: 40000
 ---
 
 ## Description

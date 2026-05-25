@@ -5,10 +5,11 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2025-12-26 17:39'
-updated_date: '2026-01-16 20:22'
+updated_date: '2026-04-19 02:02'
 labels: []
 dependencies: []
 priority: medium
+ordinal: 78000
 ---
 
 ## Description

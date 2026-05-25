@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-01-01 23:39'
-updated_date: '2026-01-16 19:08'
+updated_date: '2026-04-19 02:02'
 labels: []
 dependencies: []
 references:
@@ -13,6 +13,7 @@ references:
   - src/types/index.ts
   - src/web/components/TaskDetailsModal.tsx
 priority: medium
+ordinal: 79000
 ---
 
 ## Description

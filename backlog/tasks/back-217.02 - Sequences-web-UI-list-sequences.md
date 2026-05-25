@@ -4,16 +4,19 @@ title: 'Sequences web UI: list sequences'
 status: To Do
 assignee: []
 created_date: '2025-08-23 19:13'
-updated_date: '2025-08-26 16:46'
+updated_date: '2026-05-23 03:06'
 labels:
   - sequences
 dependencies: []
 parent_task_id: BACK-217
+ordinal: 30000
 ---
 
 ## Description
 
+<!-- SECTION:DESCRIPTION:BEGIN -->
 Add a Sequences page that fetches data from the server and displays sequences vertically with clear labeling.
+<!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-01-18 12:19'
-updated_date: '2026-01-19 19:16'
+updated_date: '2026-04-19 02:02'
 labels:
   - web
   - enhancement
@@ -15,6 +15,7 @@ documentation:
   - src/web/components/TaskDetailsModal.tsx
 parent_task_id: BACK-367
 priority: medium
+ordinal: 69000
 ---
 
 ## Description

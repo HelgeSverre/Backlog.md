@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-02-17 20:42'
-updated_date: '2026-02-17 20:47'
+updated_date: '2026-04-19 02:02'
 labels: []
 dependencies: []
 references:
@@ -17,6 +17,7 @@ references:
   - src/core/milestones.ts
   - src/cli.ts
 priority: medium
+ordinal: 48000
 ---
 
 ## Description

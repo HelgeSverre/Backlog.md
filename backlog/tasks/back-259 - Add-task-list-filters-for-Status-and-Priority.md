@@ -4,22 +4,26 @@ title: Add task list filters for Status and Priority
 status: To Do
 assignee: []
 created_date: '2025-09-06 23:39'
+updated_date: '2026-05-23 03:06'
 labels:
   - tui
   - filters
   - ui
 dependencies: []
 priority: medium
+ordinal: 34000
 ---
 
 ## Description
 
+<!-- SECTION:DESCRIPTION:BEGIN -->
 Add two filter selectors in the Task List view:
 
 - Status filter: choose from configured statuses (To Do, In Progress, Done or custom)
 - Priority filter: choose from high, medium, low
 
 The filters should be accessible from the task list pane and update the list immediately. Keep controls minimal to match the simplified footer.
+<!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->

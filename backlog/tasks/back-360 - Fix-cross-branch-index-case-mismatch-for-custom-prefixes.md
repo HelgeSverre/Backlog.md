@@ -5,13 +5,14 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-01-15 20:01'
-updated_date: '2026-01-15 20:02'
+updated_date: '2026-04-19 02:02'
 labels:
   - bug
   - cross-branch
   - prefix-config
 dependencies: []
 priority: high
+ordinal: 86000
 ---
 
 ## Description

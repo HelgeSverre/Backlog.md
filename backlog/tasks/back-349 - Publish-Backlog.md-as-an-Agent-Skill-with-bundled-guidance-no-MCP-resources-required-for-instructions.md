@@ -7,7 +7,7 @@ status: To Do
 assignee:
   - '@codex'
 created_date: '2025-12-18 21:59'
-updated_date: '2025-12-18 22:03'
+updated_date: '2026-05-23 03:06'
 labels:
   - agent-skills
   - mcp
@@ -15,6 +15,7 @@ labels:
   - distribution
 dependencies: []
 priority: medium
+ordinal: 40000
 ---
 
 ## Description

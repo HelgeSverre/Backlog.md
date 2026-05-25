@@ -5,14 +5,14 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2025-12-17 19:28'
-updated_date: '2026-01-18 12:28'
+updated_date: '2026-04-19 02:02'
 labels:
   - milestones
   - enhancement
   - ux
 dependencies: []
 priority: medium
-ordinal: 19000
+ordinal: 89000
 ---
 
 ## Description

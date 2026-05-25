@@ -40,13 +40,26 @@ type InlineMetaUpdatePayload = Omit<Partial<Task>, "milestone"> & {
 };
 
 const SectionHeader: React.FC<{ title: string; right?: React.ReactNode }> = ({ title, right }) => (
-  <div className="flex items-center justify-between mb-3">
-    <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100 tracking-tight transition-colors duration-200">
+  <div className="mb-2 flex items-center justify-between">
+    <h3 className="text-sm font-semibold tracking-tight text-neutral-900 transition-colors duration-200 dark:text-neutral-100">
       {title}
     </h3>
-    {right ? <div className="ml-2 text-xs text-gray-500 dark:text-gray-400">{right}</div> : null}
+    {right ? <div className="ml-2 text-xs text-neutral-500 dark:text-neutral-400">{right}</div> : null}
   </div>
 );
+
+const contentPanelClassName =
+  "rounded-lg border border-neutral-200 bg-white p-3.5 dark:border-neutral-800 dark:bg-neutral-900";
+const sidebarPanelClassName =
+  "rounded-lg border border-neutral-200 bg-white p-3 dark:border-neutral-800 dark:bg-neutral-900";
+const fieldClassName =
+  "h-9 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 transition-colors duration-200 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-stone-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:focus:ring-stone-400";
+const headerTitleFieldClassName =
+  "h-9 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-semibold text-neutral-900 transition-colors duration-200 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-stone-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:focus:ring-stone-400";
+const secondaryActionButtonClassName =
+  "inline-flex items-center rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-sm font-medium text-neutral-700 transition-colors duration-200 hover:bg-neutral-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:focus:ring-blue-400 dark:focus:ring-offset-neutral-950";
+const primaryActionButtonClassName =
+  "inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-medium text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50";
 
 export const TaskDetailsModal: React.FC<Props> = ({
   task,
@@ -562,6 +575,26 @@ export const TaskDetailsModal: React.FC<Props> = ({
 
   const displayId = task?.id ?? "";
   const documentation = task?.documentation ?? [];
+  const modalTitle =
+    isCreateMode || mode === "edit" ? (
+      <div className="flex min-w-0 items-center gap-2.5">
+        {!isCreateMode && displayId ? (
+          <span className="shrink-0 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">{displayId}</span>
+        ) : null}
+        <input
+          data-slot="modal-title-input"
+          aria-label="Task title"
+          type="text"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder={isDraftMode ? "Enter draft title" : "Enter task title"}
+          disabled={isFromOtherBranch}
+          className={`${headerTitleFieldClassName} ${isFromOtherBranch ? "cursor-not-allowed opacity-60" : ""}`}
+        />
+      </div>
+    ) : (
+      `${displayId} — ${task.title}`
+    );
 
   return (
     <Modal
@@ -573,7 +606,7 @@ export const TaskDetailsModal: React.FC<Props> = ({
         }
         onClose();
       }}
-      title={isCreateMode ? (isDraftMode ? "Create New Draft" : "Create New Task") : `${displayId} — ${task.title}`}
+      title={modalTitle}
       maxWidthClass="max-w-5xl"
       disableEscapeClose={mode === "edit" || mode === "create"}
       actions={
@@ -581,7 +614,7 @@ export const TaskDetailsModal: React.FC<Props> = ({
 		          {isDoneStatus && mode === "preview" && !isCreateMode && !isFromOtherBranch && (
 		            <button
 		              onClick={handleComplete}
-		              className="inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium text-white bg-emerald-600 dark:bg-emerald-700 hover:bg-emerald-700 dark:hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:focus:ring-emerald-400 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-colors duration-200"
+		              className={`${primaryActionButtonClassName} bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-500 dark:bg-emerald-700 dark:hover:bg-emerald-800 dark:focus:ring-emerald-400 dark:focus:ring-offset-neutral-950`}
 		              title="Move to completed folder (removes from board)"
 		            >
 		              Mark as completed
@@ -590,7 +623,7 @@ export const TaskDetailsModal: React.FC<Props> = ({
 		          {mode === "preview" && !isCreateMode && !isFromOtherBranch ? (
 		            <button
 		              onClick={() => setMode("edit")}
-		              className="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-colors duration-200"
+		              className={secondaryActionButtonClassName}
 		              title="Edit"
 		            >
               <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -603,7 +636,7 @@ export const TaskDetailsModal: React.FC<Props> = ({
             <div className="flex items-center gap-2">
 		              <button
 		                onClick={handleCancelEdit}
-		                className="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-colors duration-200"
+		                className={secondaryActionButtonClassName}
 		                title="Cancel"
 		              >
                 <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -614,7 +647,7 @@ export const TaskDetailsModal: React.FC<Props> = ({
 		              <button
 		                onClick={() => void handleSave()}
 		                disabled={saving}
-		                className="inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium text-white bg-blue-600 dark:bg-blue-700 hover:bg-blue-700 dark:hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-colors duration-200 disabled:opacity-50"
+		                className={`${primaryActionButtonClassName} bg-blue-600 hover:bg-blue-700 focus:ring-blue-500 dark:bg-blue-700 dark:hover:bg-blue-800 dark:focus:ring-blue-400 dark:focus:ring-offset-neutral-950`}
 		                title="Save"
 		              >
                 <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -633,7 +666,7 @@ export const TaskDetailsModal: React.FC<Props> = ({
 
       {/* Cross-branch task indicator */}
       {isFromOtherBranch && (
-        <div className="mb-4 flex items-center gap-2 px-4 py-3 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700 rounded-lg text-amber-800 dark:text-amber-200">
+        <div className="mb-4 flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-amber-800 dark:border-amber-700 dark:bg-amber-900/30 dark:text-amber-200">
           <svg className="w-5 h-5 flex-shrink-0 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
           </svg>
@@ -643,24 +676,11 @@ export const TaskDetailsModal: React.FC<Props> = ({
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {/* Main content */}
-        <div className="md:col-span-2 space-y-6">
-          {/* Title field for create mode */}
-          {isCreateMode && (
-            <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
-              <SectionHeader title="Title" />
-              <input
-                type="text"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="Enter task title"
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent transition-colors duration-200"
-              />
-            </div>
-          )}
+        <div className="space-y-4 md:col-span-2">
           {/* Description */}
-          <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
+          <div className={contentPanelClassName}>
             <SectionHeader title="Description" />
             {mode === "preview" ? (
               description ? (
@@ -668,10 +688,10 @@ export const TaskDetailsModal: React.FC<Props> = ({
                   <MermaidMarkdown source={description} />
                 </div>
               ) : (
-                <div className="text-sm text-gray-500 dark:text-gray-400">No description</div>
+                <div className="text-sm text-neutral-500 dark:text-neutral-400">No description</div>
               )
             ) : (
-              <div className="border border-gray-200 dark:border-gray-700 rounded-md">
+              <div className="rounded-md border border-neutral-200 dark:border-neutral-800">
                 <MDEditor
                   value={description}
                   onChange={(val) => setDescription(val || "")}
@@ -684,7 +704,7 @@ export const TaskDetailsModal: React.FC<Props> = ({
           </div>
 
           {/* References */}
-          <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
+          <div className={contentPanelClassName}>
             <SectionHeader title="References" />
             <div className="space-y-3">
               {references.length > 0 ? (
@@ -697,12 +717,12 @@ export const TaskDetailsModal: React.FC<Props> = ({
                             href={ref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-sm text-blue-600 dark:text-blue-400 hover:underline break-all"
+                            className="break-all text-sm text-blue-600 hover:underline dark:text-blue-400"
                           >
                             {ref}
                           </a>
                         ) : (
-                          <code className="text-sm font-mono text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 px-2 py-0.5 rounded break-all">
+                          <code className="break-all rounded bg-neutral-100 px-2 py-0.5 font-mono text-sm text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">
                             {ref}
                           </code>
                         )}
@@ -713,7 +733,7 @@ export const TaskDetailsModal: React.FC<Props> = ({
                             const newRefs = references.filter((_, i) => i !== idx);
                             handleInlineMetaUpdate({ references: newRefs });
                           }}
-                          className="opacity-0 group-hover:opacity-100 text-gray-400 hover:text-red-500 transition-all flex-shrink-0"
+                          className="flex-shrink-0 text-neutral-400 opacity-0 transition-all group-hover:opacity-100 hover:text-red-500"
                           title="Remove reference"
                         >
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -725,7 +745,7 @@ export const TaskDetailsModal: React.FC<Props> = ({
                   ))}
                 </ul>
               ) : (
-                <p className="text-sm text-gray-500 dark:text-gray-400">No references</p>
+                <p className="text-sm text-neutral-500 dark:text-neutral-400">No references</p>
               )}
               {!isFromOtherBranch && (
                 <form
@@ -744,11 +764,11 @@ export const TaskDetailsModal: React.FC<Props> = ({
                     name="newRef"
                     type="text"
                     placeholder="URL or file path..."
-                    className="flex-1 text-sm px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+                    className="h-9 flex-1 rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 placeholder-neutral-400 transition-colors focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:placeholder-neutral-500"
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 text-sm font-medium bg-blue-500 text-white rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
+                    className="rounded-md bg-blue-500 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                   >
                     Add
                   </button>
@@ -759,7 +779,7 @@ export const TaskDetailsModal: React.FC<Props> = ({
 
           {/* Documentation */}
           {documentation.length > 0 && (
-            <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
+            <div className={contentPanelClassName}>
               <SectionHeader title="Documentation" />
               <div className="space-y-2">
                 <ul className="space-y-2">
@@ -771,12 +791,12 @@ export const TaskDetailsModal: React.FC<Props> = ({
                             href={doc}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-sm text-blue-600 dark:text-blue-400 hover:underline break-all"
+                            className="break-all text-sm text-blue-600 hover:underline dark:text-blue-400"
                           >
                             {doc}
                           </a>
                         ) : (
-                          <code className="text-sm font-mono text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 px-2 py-0.5 rounded break-all">
+                          <code className="break-all rounded bg-neutral-100 px-2 py-0.5 font-mono text-sm text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">
                             {doc}
                           </code>
                         )}
@@ -789,7 +809,7 @@ export const TaskDetailsModal: React.FC<Props> = ({
           )}
 
           {/* Acceptance Criteria */}
-          <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
+          <div className={contentPanelClassName}>
             <SectionHeader
               title={`Acceptance Criteria ${totalCount ? `(${checkedCount}/${totalCount})` : ""}`}
               right={mode === "preview" ? (
@@ -799,18 +819,18 @@ export const TaskDetailsModal: React.FC<Props> = ({
             {mode === "preview" ? (
               <ul className="space-y-2">
                 {(criteria || []).map((c) => (
-                  <li key={c.index} className="flex items-start gap-2 rounded-md px-2 py-1">
+                  <li key={c.index} className="flex items-start gap-2 rounded-md px-2 py-0.5">
                     <input
                       type="checkbox"
                       checked={c.checked}
                       onChange={(e) => void handleToggleCriterion(c.index, e.target.checked)}
-                      className="mt-0.5 h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                      className="mt-0.5 h-4 w-4 rounded border-neutral-300 text-blue-600 focus:ring-blue-500"
                     />
-                    <div className="text-sm text-gray-800 dark:text-gray-100">{c.text}</div>
+                    <div className="text-sm text-neutral-800 dark:text-neutral-100">{c.text}</div>
                   </li>
                 ))}
                 {totalCount === 0 && (
-                  <li className="text-sm text-gray-500 dark:text-gray-400">No acceptance criteria</li>
+                  <li className="text-sm text-neutral-500 dark:text-neutral-400">No acceptance criteria</li>
                 )}
               </ul>
             ) : (
@@ -819,7 +839,7 @@ export const TaskDetailsModal: React.FC<Props> = ({
           </div>
 
           {/* Definition of Done */}
-          <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
+          <div className={contentPanelClassName}>
             <SectionHeader
               title={`Definition of Done ${definitionTotalCount ? `(${definitionCheckedCount}/${definitionTotalCount})` : ""}`}
               right={mode === "preview" ? (
@@ -829,18 +849,18 @@ export const TaskDetailsModal: React.FC<Props> = ({
             {mode === "preview" ? (
               <ul className="space-y-2">
                 {(definitionOfDone || []).map((item) => (
-                  <li key={item.index} className="flex items-start gap-2 rounded-md px-2 py-1">
+                  <li key={item.index} className="flex items-start gap-2 rounded-md px-2 py-0.5">
                     <input
                       type="checkbox"
                       checked={item.checked}
                       onChange={(e) => void handleToggleDefinitionOfDone(item.index, e.target.checked)}
-                      className="mt-0.5 h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                      className="mt-0.5 h-4 w-4 rounded border-neutral-300 text-blue-600 focus:ring-blue-500"
                     />
-                    <div className="text-sm text-gray-800 dark:text-gray-100">{item.text}</div>
+                    <div className="text-sm text-neutral-800 dark:text-neutral-100">{item.text}</div>
                   </li>
                 ))}
                 {definitionTotalCount === 0 && (
-                  <li className="text-sm text-gray-500 dark:text-gray-400">No Definition of Done items</li>
+                  <li className="text-sm text-neutral-500 dark:text-neutral-400">No Definition of Done items</li>
                 )}
               </ul>
             ) : (
@@ -855,7 +875,7 @@ export const TaskDetailsModal: React.FC<Props> = ({
           </div>
 
           {/* Implementation Plan */}
-          <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
+          <div className={contentPanelClassName}>
             <SectionHeader title="Implementation Plan" />
             {mode === "preview" ? (
               plan ? (
@@ -863,10 +883,10 @@ export const TaskDetailsModal: React.FC<Props> = ({
                   <MermaidMarkdown source={plan} />
                 </div>
               ) : (
-                <div className="text-sm text-gray-500 dark:text-gray-400">No plan</div>
+                <div className="text-sm text-neutral-500 dark:text-neutral-400">No plan</div>
               )
             ) : (
-              <div className="border border-gray-200 dark:border-gray-700 rounded-md">
+              <div className="rounded-md border border-neutral-200 dark:border-neutral-800">
                 <MDEditor
                   value={plan}
                   onChange={(val) => setPlan(val || "")}
@@ -879,7 +899,7 @@ export const TaskDetailsModal: React.FC<Props> = ({
           </div>
 
           {/* Implementation Notes */}
-          <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
+          <div className={contentPanelClassName}>
             <SectionHeader title="Implementation Notes" />
             {mode === "preview" ? (
               notes ? (
@@ -887,10 +907,10 @@ export const TaskDetailsModal: React.FC<Props> = ({
                   <MermaidMarkdown source={notes} />
                 </div>
               ) : (
-                <div className="text-sm text-gray-500 dark:text-gray-400">No notes</div>
+                <div className="text-sm text-neutral-500 dark:text-neutral-400">No notes</div>
               )
             ) : (
-              <div className="border border-gray-200 dark:border-gray-700 rounded-md">
+              <div className="rounded-md border border-neutral-200 dark:border-neutral-800">
                 <MDEditor
                   value={notes}
                   onChange={(val) => setNotes(val || "")}
@@ -904,14 +924,14 @@ export const TaskDetailsModal: React.FC<Props> = ({
 
           {/* Final Summary */}
           {(mode !== "preview" || finalSummary.trim().length > 0) && (
-            <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
+            <div className={contentPanelClassName}>
               <SectionHeader title="Final Summary" right="Completion summary" />
               {mode === "preview" ? (
                 <div className="prose prose-sm !max-w-none wmde-markdown" data-color-mode={theme}>
                   <MermaidMarkdown source={finalSummary} />
                 </div>
               ) : (
-                <div className="border border-gray-200 dark:border-gray-700 rounded-md">
+                <div className="rounded-md border border-neutral-200 dark:border-neutral-800">
                   <MDEditor
                     value={finalSummary}
                     onChange={(val) => setFinalSummary(val || "")}
@@ -929,50 +949,24 @@ export const TaskDetailsModal: React.FC<Props> = ({
         </div>
 
         {/* Sidebar */}
-        <div className="md:col-span-1 space-y-4">
+        <div className="space-y-3.5 md:col-span-1">
           {/* Dates */}
 	          {task && (
-	            <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-3 text-xs text-gray-600 dark:text-gray-300 space-y-1">
-	              <div><span className="font-semibold text-gray-800 dark:text-gray-100">Created:</span> <span className="text-gray-700 dark:text-gray-200">{formatStoredUtcDateForDisplay(task.createdDate)}</span></div>
+	            <div className="space-y-1 rounded-lg border border-neutral-200 bg-white p-3 text-xs text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
+	              <div><span className="font-semibold text-neutral-800 dark:text-neutral-100">Created:</span> <span className="text-neutral-700 dark:text-neutral-200">{formatStoredUtcDateForDisplay(task.createdDate)}</span></div>
 	              {task.updatedDate && (
-	                <div><span className="font-semibold text-gray-800 dark:text-gray-100">Updated:</span> <span className="text-gray-700 dark:text-gray-200">{formatStoredUtcDateForDisplay(task.updatedDate)}</span></div>
+	                <div><span className="font-semibold text-neutral-800 dark:text-neutral-100">Updated:</span> <span className="text-neutral-700 dark:text-neutral-200">{formatStoredUtcDateForDisplay(task.updatedDate)}</span></div>
 	              )}
 	            </div>
 	          )}
-          {/* Title (editable for existing tasks) */}
-          {task && (
-            <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-3">
-              <SectionHeader title="Title" />
-              <input
-                type="text"
-                value={title}
-                onChange={(e) => {
-                  setTitle(e.target.value);
-                }}
-                onBlur={() => {
-                  if (title.trim() && title !== task.title) {
-                    void handleInlineMetaUpdate({ title: title.trim() });
-                  }
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    e.currentTarget.blur();
-                  }
-                }}
-                disabled={isFromOtherBranch}
-                className={`w-full h-10 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-stone-500 dark:focus:ring-stone-400 focus:border-transparent transition-colors duration-200 ${isFromOtherBranch ? 'opacity-60 cursor-not-allowed' : ''}`}
-              />
-            </div>
-          )}
-
           {/* Status */}
-          <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-3">
+          <div className={sidebarPanelClassName}>
             <SectionHeader title="Status" />
             <StatusSelect current={status} onChange={(val) => handleInlineMetaUpdate({ status: val })} disabled={isFromOtherBranch} />
           </div>
 
           {/* Assignee */}
-          <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-3">
+          <div className={sidebarPanelClassName}>
             <SectionHeader title="Assignee" />
             <ChipInput
               name="assignee"
@@ -985,7 +979,7 @@ export const TaskDetailsModal: React.FC<Props> = ({
           </div>
 
           {/* Labels */}
-          <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-3">
+          <div className={sidebarPanelClassName}>
             <SectionHeader title="Labels" />
             <ChipInput
               name="labels"
@@ -998,10 +992,10 @@ export const TaskDetailsModal: React.FC<Props> = ({
           </div>
 
           {/* Priority */}
-          <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-3">
+          <div className={sidebarPanelClassName}>
             <SectionHeader title="Priority" />
             <select
-              className={`w-full h-10 px-3 pr-10 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-stone-500 dark:focus:ring-stone-400 focus:border-transparent transition-colors duration-200 ${isFromOtherBranch ? 'opacity-60 cursor-not-allowed' : ''}`}
+              className={`${fieldClassName} pr-10 ${isFromOtherBranch ? 'opacity-60 cursor-not-allowed' : ''}`}
               value={priority}
               onChange={(e) => handleInlineMetaUpdate({ priority: e.target.value as any })}
               disabled={isFromOtherBranch}
@@ -1014,10 +1008,10 @@ export const TaskDetailsModal: React.FC<Props> = ({
           </div>
 
           {/* Milestone */}
-          <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-3">
+          <div className={sidebarPanelClassName}>
             <SectionHeader title="Milestone" />
             <select
-              className={`w-full h-10 px-3 pr-10 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-stone-500 dark:focus:ring-stone-400 focus:border-transparent transition-colors duration-200 ${isFromOtherBranch ? 'opacity-60 cursor-not-allowed' : ''}`}
+              className={`${fieldClassName} pr-10 ${isFromOtherBranch ? 'opacity-60 cursor-not-allowed' : ''}`}
               value={milestoneSelectionValue}
 				onChange={(e) => {
 					const value = e.target.value;
@@ -1039,7 +1033,7 @@ export const TaskDetailsModal: React.FC<Props> = ({
           </div>
 
           {/* Dependencies */}
-          <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-3">
+          <div className={sidebarPanelClassName}>
             <SectionHeader title="Dependencies" />
             <DependencyInput
               value={dependencies}
@@ -1053,10 +1047,10 @@ export const TaskDetailsModal: React.FC<Props> = ({
 
           {/* Archive button at bottom of sidebar */}
 		          {task && onArchive && !isFromOtherBranch && (
-		            <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-3">
+		            <div className={sidebarPanelClassName}>
 		              <button
 		                onClick={handleArchive}
-		                className="w-full inline-flex items-center justify-center px-4 py-2 bg-red-500 dark:bg-red-600 text-white text-sm font-medium rounded-md hover:bg-red-600 dark:hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-gray-800 focus:ring-red-400 dark:focus:ring-red-500 transition-colors duration-200"
+		                className="inline-flex w-full items-center justify-center rounded-md bg-red-500 px-4 py-2 text-sm font-medium text-white transition-colors duration-200 hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2 dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-500 dark:focus:ring-offset-neutral-900"
 		              >
 		                <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 		                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
@@ -1078,7 +1072,7 @@ const StatusSelect: React.FC<{ current: string; onChange: (v: string) => void; d
   }, []);
   return (
     <select
-      className={`w-full h-10 px-3 pr-10 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-stone-500 dark:focus:ring-stone-400 focus:border-transparent transition-colors duration-200 ${disabled ? 'opacity-60 cursor-not-allowed' : ''}`}
+      className={`${fieldClassName} pr-10 ${disabled ? 'opacity-60 cursor-not-allowed' : ''}`}
       value={current}
       onChange={(e) => onChange(e.target.value)}
       disabled={disabled}

@@ -7,14 +7,16 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-02-11 20:26'
-updated_date: '2026-02-21 15:13'
+updated_date: '2026-04-19 02:02'
 labels: []
 dependencies: []
 references:
   - README.md
   - /Users/alex/projects/mrlesk.com/talks/voxxed/backlog-presentation/pages
 priority: medium
+ordinal: 41000
 ---
+
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->

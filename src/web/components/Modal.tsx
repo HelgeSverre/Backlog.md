@@ -3,7 +3,7 @@ import React, { useEffect } from 'react';
 interface ModalProps {
 	isOpen: boolean;
 	onClose: () => void;
-	title: string;
+	title: React.ReactNode;
 	children: React.ReactNode;
 	maxWidthClass?: string; // e.g., "max-w-4xl"
 	disableEscapeClose?: boolean; // when true, Escape won't close the modal (child can handle it)
@@ -36,22 +36,30 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, maxWidt
 	if (!isOpen) return null;
 
 	return (
-		<div className="fixed inset-0 bg-black/40 dark:bg-black/60 flex items-center justify-center z-50 p-4">
-			<div className={`bg-white dark:bg-gray-800 rounded-lg shadow-2xl ${maxWidthClass} w-full max-h-[94vh] overflow-y-auto transition-colors duration-200`} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="modal-title">
-				<div className="sticky top-0 z-10 flex items-center justify-between px-6 pt-4 pb-3 border-b border-gray-200 dark:border-gray-700 bg-white/95 dark:bg-gray-800/95 backdrop-blur supports-[backdrop-filter]:bg-white/75 supports-[backdrop-filter]:dark:bg-gray-800/75">
-					<h2 id="modal-title" className="text-base font-semibold text-gray-900 dark:text-gray-100">{title}</h2>
-					<div className="flex items-center gap-2">
+		<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 dark:bg-black/75 sm:p-4">
+			<div className={`w-full max-h-[96vh] overflow-y-auto rounded-xl border border-neutral-200 bg-white shadow-2xl transition-colors duration-200 dark:border-neutral-800 dark:bg-neutral-950 ${maxWidthClass}`} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="modal-title">
+				<div data-slot="modal-header" data-density="compact" className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-neutral-200 bg-white/95 px-4 py-2.5 backdrop-blur supports-[backdrop-filter]:bg-white/80 dark:border-neutral-800 dark:bg-neutral-950/95 supports-[backdrop-filter]:dark:bg-neutral-950/80 sm:px-5">
+					<div id="modal-title" className="min-w-0 flex-1">
+						{typeof title === "string" ? (
+							<h2 className="truncate text-sm font-semibold text-neutral-900 dark:text-neutral-100 sm:text-[15px]">
+								{title}
+							</h2>
+						) : (
+							title
+						)}
+					</div>
+					<div className="flex shrink-0 items-center gap-2">
 						{actions}
 							<button
 								onClick={onClose}
-								className="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded p-1 transition-colors duration-200 text-2xl leading-none w-8 h-8 flex items-center justify-center"
+								className="flex h-7 w-7 items-center justify-center rounded-md p-0 text-xl leading-none text-neutral-400 transition-colors duration-200 hover:bg-neutral-100 hover:text-neutral-600 dark:text-neutral-500 dark:hover:bg-neutral-900 dark:hover:text-neutral-200"
 								aria-label="Close modal"
 							>
 								×
 							</button>
 					</div>
 				</div>
-				<div className="px-6 pt-4 pb-6">
+				<div data-slot="modal-body" className="px-4 pb-5 pt-3.5 sm:px-5 sm:pb-6">
 					{children}
 				</div>
 			</div>

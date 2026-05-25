@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-02-09 03:55'
-updated_date: '2026-02-09 04:02'
+updated_date: '2026-04-19 02:02'
 labels:
   - bug
   - web
@@ -13,6 +13,7 @@ dependencies: []
 references:
   - 'https://github.com/MrLesk/Backlog.md/issues/504'
 priority: high
+ordinal: 55000
 ---
 
 ## Description

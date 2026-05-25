@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-02-20 23:29'
-updated_date: '2026-02-21 17:33'
+updated_date: '2026-04-19 02:02'
 labels: []
 dependencies: []
 references:
@@ -16,6 +16,7 @@ references:
   - src/test/enhanced-init.test.ts
   - src/test/definition-of-done.test.ts
 priority: medium
+ordinal: 39000
 ---
 
 ## Description

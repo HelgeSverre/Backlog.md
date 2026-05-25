@@ -2,11 +2,13 @@
 id: BACK-379
 title: Auto-plain output when stdout is not a TTY
 status: Done
-assignee: ["@codex"]
+assignee:
+  - '@codex'
 created_date: '2026-01-26 14:01'
-updated_date: '2026-01-26 14:01'
+updated_date: '2026-04-19 02:02'
 labels: []
 dependencies: []
+ordinal: 58000
 ---
 
 ## Description

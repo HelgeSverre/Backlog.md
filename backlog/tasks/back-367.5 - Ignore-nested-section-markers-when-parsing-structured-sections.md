@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-01-19 21:15'
-updated_date: '2026-01-19 21:27'
+updated_date: '2026-04-19 02:02'
 labels:
   - bug
   - markdown
@@ -14,6 +14,7 @@ labels:
 dependencies: []
 parent_task_id: BACK-367
 priority: medium
+ordinal: 65000
 ---
 
 ## Description

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-01-22 20:32'
-updated_date: '2026-01-22 21:38'
+updated_date: '2026-04-19 02:02'
 labels:
   - mcp
   - drafts
@@ -18,6 +18,7 @@ references:
   - src/mcp/README.md
   - src/guidelines/mcp/overview.md
 priority: high
+ordinal: 60000
 ---
 
 ## Description

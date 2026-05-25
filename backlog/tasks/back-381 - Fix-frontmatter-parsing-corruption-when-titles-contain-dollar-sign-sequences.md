@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-02-11 20:04'
-updated_date: '2026-02-11 20:08'
+updated_date: '2026-04-19 02:02'
 labels:
   - bug
 dependencies: []
@@ -14,6 +14,7 @@ references:
   - src/markdown/parser.ts
   - src/test/markdown.test.ts
 priority: high
+ordinal: 53000
 ---
 
 ## Description

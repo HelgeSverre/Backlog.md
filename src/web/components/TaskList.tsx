@@ -471,13 +471,13 @@ const TaskList: React.FC<TaskListProps> = ({
 	const getStatusColor = (status: string) => {
 		switch (status.toLowerCase()) {
 			case "to do":
-				return "bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200";
+				return "bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200";
 			case "in progress":
 				return "bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200";
 			case "done":
 				return "bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-200";
 			default:
-				return "bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200";
+				return "bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200";
 		}
 	};
 
@@ -490,7 +490,7 @@ const TaskList: React.FC<TaskListProps> = ({
 			case "low":
 				return "bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-200";
 			default:
-				return "bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200";
+				return "bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200";
 		}
 	};
 
@@ -513,13 +513,13 @@ const TaskList: React.FC<TaskListProps> = ({
 		const isActive = sortColumn === column;
 		if (!isActive) {
 			return (
-				<span className="text-[10px] text-gray-300 dark:text-gray-600 select-none" aria-hidden="true">
+				<span className="select-none text-[10px] text-neutral-300 dark:text-neutral-600" aria-hidden="true">
 					↕
 				</span>
 			);
 		}
 		return (
-			<span className="text-[10px] text-gray-600 dark:text-gray-300 select-none" aria-hidden="true">
+			<span className="select-none text-[10px] text-neutral-600 dark:text-neutral-300" aria-hidden="true">
 				{sortDirection === "asc" ? "▲" : "▼"}
 			</span>
 		);
@@ -530,7 +530,7 @@ const TaskList: React.FC<TaskListProps> = ({
 			<button
 				type="button"
 				onClick={() => handleSortChange(column)}
-				className="inline-flex items-center gap-1 hover:text-gray-700 dark:hover:text-gray-100"
+				className="inline-flex items-center gap-1 hover:text-neutral-700 dark:hover:text-neutral-100"
 			>
 				{label}
 				{renderSortIcon(column)}
@@ -632,12 +632,12 @@ const TaskList: React.FC<TaskListProps> = ({
 	}, [currentCount]);
 
 	return (
-		<div className="container mx-auto px-4 py-8 transition-colors duration-200">
-			<div className="flex flex-col gap-4 mb-6">
+		<div data-density="compact" className="w-full px-4 py-6 transition-colors duration-200">
+			<div className="mb-5 flex flex-col gap-4">
 				<div className="flex items-center justify-between gap-3">
-						<h1 className="text-2xl font-bold text-gray-900 dark:text-white">All Tasks</h1>
+						<h1 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">All Tasks</h1>
 						<button
-							className="inline-flex items-center px-4 py-2 bg-blue-500 text-white text-sm font-medium rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-400 dark:focus:ring-offset-gray-900 transition-colors duration-200"
+							className="inline-flex items-center rounded-lg bg-blue-500 px-3.5 py-2 text-sm font-medium text-white transition-colors duration-200 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 dark:focus:ring-offset-neutral-950"
 							onClick={onNewTask}
 						>
 							+ New Task
@@ -646,8 +646,8 @@ const TaskList: React.FC<TaskListProps> = ({
 
 				<div className="flex flex-wrap items-center gap-3 justify-between">
 					<div className="flex flex-wrap items-center gap-3 flex-1 min-w-0">
-						<div className="relative flex-1 basis-[200px] min-w-[180px] max-w-[280px]">
-							<span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 dark:text-gray-500">
+						<div className="relative max-w-[260px] min-w-[180px] flex-1 basis-[200px]">
+							<span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-neutral-400 dark:text-neutral-500">
 								<svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 									<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
 								</svg>
@@ -657,13 +657,13 @@ const TaskList: React.FC<TaskListProps> = ({
 							value={searchValue}
 							onChange={(event) => handleSearchChange(event.target.value)}
 							placeholder="Search tasks"
-							className="w-full pl-10 pr-10 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-stone-500 dark:focus:ring-stone-400 focus:border-transparent transition-colors duration-200"
+							className="h-9 w-full rounded-lg border border-neutral-300 bg-white py-2 pl-10 pr-10 text-sm text-neutral-900 placeholder-neutral-500 transition-colors duration-200 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-stone-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:placeholder-neutral-400 dark:focus:ring-stone-400"
 						/>
 						{searchValue && (
 								<button
 									type="button"
 									onClick={() => handleSearchChange("")}
-									className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300"
+									className="absolute inset-y-0 right-0 flex items-center pr-3 text-neutral-400 hover:text-neutral-600 dark:text-neutral-500 dark:hover:text-neutral-300"
 								>
 									<svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 										<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -675,7 +675,7 @@ const TaskList: React.FC<TaskListProps> = ({
 					<select
 						value={statusFilter}
 						onChange={(event) => handleStatusChange(event.target.value)}
-						className="min-w-[140px] h-10 py-2 px-3 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-stone-500 dark:focus:ring-stone-400 transition-colors duration-200"
+						className="h-9 min-w-[140px] rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-stone-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:focus:ring-stone-400"
 					>
 						<option value="">All statuses</option>
 						{availableStatuses.map((status) => (
@@ -688,7 +688,7 @@ const TaskList: React.FC<TaskListProps> = ({
 					<select
 						value={priorityFilter}
 						onChange={(event) => handlePriorityChange(event.target.value as "" | SearchPriorityFilter)}
-						className="min-w-[140px] h-10 py-2 px-3 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-stone-500 dark:focus:ring-stone-400 transition-colors duration-200"
+						className="h-9 min-w-[140px] rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-stone-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:focus:ring-stone-400"
 					>
 						{PRIORITY_OPTIONS.map((option) => (
 							<option key={option.value || "all"} value={option.value}>
@@ -700,7 +700,7 @@ const TaskList: React.FC<TaskListProps> = ({
 					<select
 						value={milestoneFilter}
 						onChange={(event) => handleMilestoneChange(event.target.value)}
-						className="min-w-[160px] h-10 py-2 px-3 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-stone-500 dark:focus:ring-stone-400 transition-colors duration-200"
+						className="h-9 min-w-[160px] rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-stone-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:focus:ring-stone-400"
 					>
 						<option value="">All milestones</option>
 						<option value="__none">No milestone</option>
@@ -718,11 +718,11 @@ const TaskList: React.FC<TaskListProps> = ({
 							onClick={() => setShowLabelsMenu((open) => !open)}
 							aria-expanded={showLabelsMenu}
 							aria-controls="task-list-labels-menu"
-							className="min-w-[200px] py-2 px-3 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-stone-500 dark:focus:ring-stone-400 transition-colors duration-200 text-left"
+							className="min-w-[190px] rounded-lg border border-neutral-300 bg-white px-3 py-2 text-left text-sm text-neutral-900 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-stone-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:focus:ring-stone-400"
 						>
 							<div className="flex items-center justify-between gap-2">
 								<span>Labels</span>
-								<span className="text-xs text-gray-500 dark:text-gray-400">
+								<span className="text-xs text-neutral-500 dark:text-neutral-400">
 									{labelFilter.length === 0
 										? "All"
 										: labelFilter.length === 1
@@ -735,17 +735,17 @@ const TaskList: React.FC<TaskListProps> = ({
 							<div
 								id="task-list-labels-menu"
 								ref={labelsMenuRef}
-								className="absolute z-50 mt-2 w-[220px] max-h-56 overflow-y-auto rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-lg"
+								className="absolute z-50 mt-2 max-h-56 w-[220px] overflow-y-auto rounded-lg border border-neutral-300 bg-white shadow-lg dark:border-neutral-700 dark:bg-neutral-900"
 							>
 								{mergedAvailableLabels.length === 0 ? (
-									<div className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">No labels</div>
+									<div className="px-3 py-2 text-sm text-neutral-500 dark:text-neutral-400">No labels</div>
 								) : (
 									mergedAvailableLabels.map((label) => {
 										const isSelected = labelFilter.includes(label);
 										return (
 											<label
 												key={label}
-												className="flex items-center gap-2 px-3 py-2 text-sm text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
+												className="flex cursor-pointer items-center gap-2 px-3 py-2 text-sm text-neutral-800 hover:bg-neutral-100 dark:text-neutral-100 dark:hover:bg-neutral-800"
 											>
 												<input
 													type="checkbox"
@@ -756,7 +756,7 @@ const TaskList: React.FC<TaskListProps> = ({
 															: [...labelFilter, label];
 														handleLabelChange(next);
 													}}
-													className="h-4 w-4 text-blue-600 border-gray-300 dark:border-gray-600 rounded focus:ring-blue-500"
+													className="h-4 w-4 rounded border-neutral-300 text-blue-600 focus:ring-blue-500 dark:border-neutral-600"
 												/>
 												<span className="truncate">{label}</span>
 											</label>
@@ -766,7 +766,7 @@ const TaskList: React.FC<TaskListProps> = ({
 								{labelFilter.length > 0 && (
 									<button
 										type="button"
-										className="w-full text-left px-3 py-2 text-xs text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 border-t border-gray-200 dark:border-gray-700"
+										className="w-full border-t border-neutral-200 px-3 py-2 text-left text-xs text-blue-600 hover:bg-blue-50 dark:border-neutral-700 dark:text-blue-400 dark:hover:bg-blue-900/30"
 										onClick={() => {
 											handleLabelChange([]);
 											setShowLabelsMenu(false);
@@ -786,7 +786,7 @@ const TaskList: React.FC<TaskListProps> = ({
 								<button
 									type="button"
 									onClick={() => setShowCleanupModal(true)}
-									className="py-2 px-3 text-sm border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 flex items-center gap-2 whitespace-nowrap"
+									className="flex items-center gap-2 whitespace-nowrap rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700 transition-colors duration-200 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800"
 									title="Clean up old completed tasks"
 								>
 									<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -800,7 +800,7 @@ const TaskList: React.FC<TaskListProps> = ({
 								<button
 									type="button"
 									onClick={hasActiveFilters ? handleClearFilters : undefined}
-									className="py-2 px-3 text-sm border border-gray-300 dark:border-gray-600 rounded-lg whitespace-nowrap transition-colors duration-200 text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700"
+									className="whitespace-nowrap rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700 transition-colors duration-200 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800"
 									style={{ visibility: hasActiveFilters ? "visible" : "hidden" }}
 									aria-hidden={!hasActiveFilters}
 								>
@@ -808,7 +808,7 @@ const TaskList: React.FC<TaskListProps> = ({
 							</button>
 						</div>
 
-						<div className="text-sm text-gray-600 dark:text-gray-300 whitespace-nowrap text-right min-w-[170px]">
+						<div className="min-w-[170px] whitespace-nowrap text-right text-sm text-neutral-600 dark:text-neutral-300">
 							Showing {currentCount} of {totalTasks} tasks
 						</div>
 					</div>
@@ -822,27 +822,27 @@ const TaskList: React.FC<TaskListProps> = ({
 			</div>
 
 			{currentCount === 0 ? (
-				<div className="text-center py-12">
-					<svg className="mx-auto h-12 w-12 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<div className="py-12 text-center">
+						<svg className="mx-auto h-12 w-12 text-neutral-400 dark:text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 						<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
 					</svg>
-					<h3 className="mt-2 text-sm font-medium text-gray-900 dark:text-white">
+					<h3 className="mt-2 text-sm font-medium text-neutral-900 dark:text-neutral-100">
 						{hasActiveFilters ? "No tasks match the current filters" : "No tasks"}
 					</h3>
-					<p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+					<p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
 						{hasActiveFilters
 							? "Try adjusting your search or clearing filters to see more tasks."
 							: "Get started by creating a new task."}
 					</p>
 				</div>
 			) : (
-				<div className="rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
-					<div className="sticky top-0 z-10 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/95 backdrop-blur supports-[backdrop-filter]:bg-gray-50/90 supports-[backdrop-filter]:dark:bg-gray-700/85">
+				<div className="overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800">
+					<div className="sticky top-0 z-10 border-b border-neutral-200 bg-neutral-100/95 backdrop-blur supports-[backdrop-filter]:bg-neutral-100/85 dark:border-neutral-800 dark:bg-neutral-900/95 supports-[backdrop-filter]:dark:bg-neutral-900/85">
 						<div ref={tableHeaderScrollRef} className="overflow-x-auto" style={{ overflowY: "hidden" }}>
 							<table className="w-full min-w-[1100px] table-fixed border-collapse">
 								{renderColumnGroup()}
 								<thead>
-									<tr className="text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300">
+									<tr className="text-left text-[11px] font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-300">
 										{renderSortableHeader("ID", "id")}
 										{renderSortableHeader("Title", "title")}
 										{renderSortableHeader("Status", "status")}
@@ -859,7 +859,7 @@ const TaskList: React.FC<TaskListProps> = ({
 					<div ref={tableBodyScrollRef} className="overflow-x-auto" style={{ overflowY: "hidden" }}>
 						<table className="w-full min-w-[1100px] table-fixed border-collapse">
 							{renderColumnGroup()}
-							<tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+							<tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
 								{sortedDisplayTasks.map((task) => {
 									const isFromOtherBranch = Boolean(task.branch);
 									const visibleLabels = task.labels.slice(0, 2);
@@ -876,19 +876,19 @@ const TaskList: React.FC<TaskListProps> = ({
 											className={`cursor-pointer transition-colors ${
 												isFromOtherBranch
 													? "bg-amber-50/50 hover:bg-amber-100/70 dark:bg-amber-900/10 dark:hover:bg-amber-900/20"
-													: "bg-white hover:bg-gray-50 dark:bg-gray-800 dark:hover:bg-gray-700/50"
+													: "bg-white hover:bg-neutral-50 dark:bg-neutral-950 dark:hover:bg-neutral-900/70"
 											}`}
 										>
-											<td className="px-3 py-2.5 text-xs font-mono text-gray-500 dark:text-gray-400 whitespace-nowrap">
+											<td className="whitespace-nowrap px-3 py-2 text-xs font-mono text-neutral-500 dark:text-neutral-400">
 												{task.id}
 											</td>
-											<td className="px-3 py-2.5">
+											<td className="px-3 py-2">
 												<div className="flex items-center gap-2 min-w-0">
 													<span
 														className={`block truncate text-sm ${
 															isFromOtherBranch
-																? "text-gray-600 dark:text-gray-300"
-																: "text-gray-900 dark:text-gray-100"
+																? "text-neutral-600 dark:text-neutral-300"
+																: "text-neutral-900 dark:text-neutral-100"
 														}`}
 														title={task.title}
 													>
@@ -904,12 +904,12 @@ const TaskList: React.FC<TaskListProps> = ({
 													)}
 												</div>
 											</td>
-											<td className="px-3 py-2.5">
+											<td className="px-3 py-2">
 												<span className={`inline-flex rounded-circle px-2 py-0.5 text-[11px] font-medium ${getStatusColor(task.status)}`}>
 													{task.status}
 												</span>
 											</td>
-											<td className="px-3 py-2.5">
+											<td className="px-3 py-2">
 												{task.priority ? (
 													<span
 														className={`inline-flex rounded-circle px-2 py-0.5 text-[11px] font-medium ${getPriorityColor(task.priority)}`}
@@ -917,30 +917,30 @@ const TaskList: React.FC<TaskListProps> = ({
 														{task.priority}
 													</span>
 												) : (
-													<span className="text-xs text-gray-300 dark:text-gray-600">—</span>
+													<span className="text-xs text-neutral-300 dark:text-neutral-600">—</span>
 												)}
 											</td>
-											<td className="px-3 py-2.5">
+											<td className="px-3 py-2">
 												{visibleLabels.length > 0 ? (
 													<div className="flex items-center gap-1 min-w-0">
 														{visibleLabels.map((label) => (
 															<span
 																key={label}
-																className="inline-flex max-w-[7rem] truncate rounded-circle bg-gray-100 px-2 py-0.5 text-[11px] text-gray-700 dark:bg-gray-700 dark:text-gray-200"
+																className="inline-flex max-w-[7rem] truncate rounded-circle bg-neutral-100 px-2 py-0.5 text-[11px] text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
 																title={label}
 															>
 																{label}
 															</span>
 														))}
 														{labelOverflow > 0 && (
-															<span className="text-[11px] text-gray-500 dark:text-gray-400">+{labelOverflow}</span>
+															<span className="text-[11px] text-neutral-500 dark:text-neutral-400">+{labelOverflow}</span>
 														)}
 													</div>
 												) : (
-													<span className="text-xs text-gray-300 dark:text-gray-600">—</span>
+													<span className="text-xs text-neutral-300 dark:text-neutral-600">—</span>
 												)}
 											</td>
-											<td className="px-3 py-2.5">
+											<td className="px-3 py-2">
 												{visibleAssignees.length > 0 ? (
 													<div className="flex items-center gap-1.5">
 														{visibleAssignees.map((assignee) => (
@@ -953,17 +953,17 @@ const TaskList: React.FC<TaskListProps> = ({
 															</span>
 														))}
 														{assigneeOverflow > 0 && (
-															<span className="text-[11px] text-gray-500 dark:text-gray-400">+{assigneeOverflow}</span>
+															<span className="text-[11px] text-neutral-500 dark:text-neutral-400">+{assigneeOverflow}</span>
 														)}
 													</div>
 												) : (
-													<span className="text-xs text-gray-300 dark:text-gray-600">—</span>
+													<span className="text-xs text-neutral-300 dark:text-neutral-600">—</span>
 												)}
 											</td>
-											<td className="px-3 py-2.5 text-xs text-gray-600 dark:text-gray-300 truncate" title={milestoneLabel}>
+											<td className="truncate px-3 py-2 text-xs text-neutral-600 dark:text-neutral-300" title={milestoneLabel}>
 												{milestoneLabel}
 											</td>
-											<td className="px-3 py-2.5 text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">
+											<td className="whitespace-nowrap px-3 py-2 text-xs text-neutral-500 dark:text-neutral-400">
 												{createdLabel}
 											</td>
 										</tr>

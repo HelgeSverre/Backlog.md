@@ -362,7 +362,7 @@ const Board: React.FC<BoardProps> = ({
   if (isLoading && statuses.length === 0) {
     return (
       <div className="flex items-center justify-center py-8">
-        <div className="text-lg text-gray-600 dark:text-gray-300 transition-colors duration-200">Loading tasks...</div>
+        <div className="text-lg text-neutral-600 dark:text-neutral-300 transition-colors duration-200">Loading tasks...</div>
       </div>
     );
   }
@@ -375,21 +375,21 @@ const Board: React.FC<BoardProps> = ({
   return (
     <div className="w-full">
       {updateError && (
-        <div className="mb-4 rounded-md bg-red-100 px-4 py-3 text-sm text-red-700 dark:bg-red-900/40 dark:text-red-200 transition-colors duration-200">
+        <div className="mb-4 rounded-lg bg-red-100 px-4 py-3 text-sm text-red-700 dark:bg-red-900/40 dark:text-red-200 transition-colors duration-200">
           {updateError}
         </div>
       )}
-      <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
-        <div className="flex items-center gap-4">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 transition-colors duration-200">Kanban Board</h2>
-          <div className="inline-flex rounded-lg border border-gray-200 dark:border-gray-700 p-1 bg-gray-50 dark:bg-gray-800/50 transition-colors duration-200">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100 transition-colors duration-200">Kanban Board</h2>
+          <div className="inline-flex rounded-lg border border-neutral-200 bg-neutral-100/80 p-1 dark:border-neutral-800 dark:bg-neutral-900/70 transition-colors duration-200">
             <button
               type="button"
               onClick={() => onLaneChange('none')}
-              className={`px-3 py-1.5 text-sm font-medium rounded-md transition-all duration-200 ${
+              className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-all duration-200 ${
                 laneMode === 'none'
-                  ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 shadow-sm'
-                  : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
+                  ? 'bg-white text-neutral-900 shadow-sm dark:bg-neutral-800 dark:text-neutral-100'
+                  : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
               }`}
             >
               All Tasks
@@ -399,12 +399,12 @@ const Board: React.FC<BoardProps> = ({
               onClick={() => onLaneChange('milestone')}
               disabled={!hasTasksWithMilestones}
               title={!hasTasksWithMilestones ? 'No tasks have milestones. Assign milestones to tasks first.' : 'Group tasks by milestone'}
-              className={`px-3 py-1.5 text-sm font-medium rounded-md transition-all duration-200 ${
+              className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-all duration-200 ${
                 !hasTasksWithMilestones
-                  ? 'text-gray-400 dark:text-gray-600 cursor-not-allowed opacity-50'
+                  ? 'cursor-not-allowed text-neutral-400 opacity-50 dark:text-neutral-600'
                   : laneMode === 'milestone'
-                    ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
+                    ? 'bg-white text-neutral-900 shadow-sm dark:bg-neutral-800 dark:text-neutral-100'
+                    : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
               }`}
             >
               Milestone
@@ -412,7 +412,7 @@ const Board: React.FC<BoardProps> = ({
           </div>
         </div>
 	        <button
-	          className="inline-flex items-center px-4 py-2 bg-blue-500 dark:bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-400 dark:focus:ring-blue-500 dark:focus:ring-offset-gray-800 transition-colors duration-200"
+	          className="inline-flex items-center rounded-lg bg-blue-500 px-3.5 py-2 text-sm font-medium text-white transition-colors duration-200 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-500 dark:focus:ring-offset-neutral-950"
 	          onClick={onNewTask}
 	        >
 	          + New Task
@@ -420,47 +420,47 @@ const Board: React.FC<BoardProps> = ({
       </div>
 
       {laneMode === 'milestone' ? (
-        <div className="space-y-6">
+        <div className="space-y-5">
           {visibleLanes.map((lane) => {
             const taskCount = laneTaskCount(lane.key);
             const progress = getLaneProgress(lane.key);
             const isCollapsed = isLaneCollapsed(lane.key, lane.milestone);
 
             return (
-              <div key={lane.key} className="rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50/30 dark:bg-gray-800/20 overflow-hidden">
+              <div key={lane.key} className="overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50/70 dark:border-neutral-800 dark:bg-neutral-950/50">
                 {/* Lane header inside the box */}
                 {shouldShowLaneHeaders && (
                   <button
                     type="button"
                     onClick={() => toggleLaneCollapse(lane.key)}
-                    className={`w-full flex items-center justify-between gap-4 px-4 py-3 bg-gray-100/80 dark:bg-gray-800/60 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200 group ${!isCollapsed ? 'border-b border-gray-200 dark:border-gray-700' : ''}`}
+                    className={`group flex w-full items-center justify-between gap-4 bg-neutral-100/90 px-3.5 py-2.5 transition-colors duration-200 hover:bg-neutral-100 dark:bg-neutral-900/80 dark:hover:bg-neutral-900 ${!isCollapsed ? 'border-b border-neutral-200 dark:border-neutral-800' : ''}`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <svg
-                        className={`w-4 h-4 text-gray-500 dark:text-gray-400 transition-transform duration-200 ${isCollapsed ? '' : 'rotate-90'}`}
+                        className={`h-4 w-4 text-neutral-500 transition-transform duration-200 dark:text-neutral-400 ${isCollapsed ? '' : 'rotate-90'}`}
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
                       >
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                       </svg>
-                      <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100 transition-colors duration-200 truncate">
+                      <h3 className="truncate text-sm font-semibold text-neutral-900 transition-colors duration-200 dark:text-neutral-100 sm:text-base">
                         {getLaneLabel(lane)}
                       </h3>
-                      <span className="shrink-0 px-2 py-0.5 text-xs font-medium rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 transition-colors duration-200">
+                      <span className="shrink-0 rounded-full bg-neutral-200 px-2 py-0.5 text-[11px] font-medium text-neutral-700 transition-colors duration-200 dark:bg-neutral-800 dark:text-neutral-300">
                         {taskCount}
                       </span>
                     </div>
 
                     {/* Mini progress bar */}
                     <div className="flex items-center gap-2 shrink-0">
-                      <div className="w-20 h-1.5 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden">
+                      <div className="h-1.5 w-20 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
                         <div
                           className="h-full bg-emerald-500 transition-all duration-300"
                           style={{ width: `${progress}%` }}
                         />
                       </div>
-                      <span className="text-xs font-medium text-gray-500 dark:text-gray-400 w-8 text-right">
+                      <span className="w-8 text-right text-xs font-medium text-neutral-500 dark:text-neutral-400">
                         {progress}%
                       </span>
                     </div>
@@ -469,8 +469,8 @@ const Board: React.FC<BoardProps> = ({
 
                 {/* Lane content - columns */}
                 {!isCollapsed && (
-                  <div className="p-4">
-                    <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${statuses.length}, minmax(0, 1fr))` }}>
+                  <div className="p-3">
+                    <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(${statuses.length}, minmax(0, 1fr))` }}>
                       {statuses.map((status) => (
                         <div key={`${lane.key}-${status}`} className="min-w-0">
                           <TaskColumn
@@ -503,10 +503,10 @@ const Board: React.FC<BoardProps> = ({
           })}
         </div>
       ) : (
-        <div className="overflow-x-auto pb-2">
-          <div className="flex flex-row flex-nowrap gap-4 w-full">
-            {statuses.map((status) => (
-              <div key={status} className="flex-1 min-w-[16rem]">
+          <div className="overflow-x-auto pb-2">
+           <div className="flex w-full flex-row flex-nowrap gap-3">
+             {statuses.map((status) => (
+              <div key={status} className="min-w-[15rem] flex-1">
                 <TaskColumn
                   title={status}
                   tasks={getTasksForLane(DEFAULT_LANE_KEY, status)}

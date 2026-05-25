@@ -5,10 +5,11 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-01-15 22:19'
-updated_date: '2026-02-20 22:29'
+updated_date: '2026-04-19 02:02'
 labels: []
 dependencies: []
 parent_task_id: BACK-366
+ordinal: 44000
 ---
 
 ## Description

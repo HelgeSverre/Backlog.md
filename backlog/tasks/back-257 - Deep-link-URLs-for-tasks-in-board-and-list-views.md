@@ -4,12 +4,15 @@ title: Deep link URLs for tasks in board and list views
 status: To Do
 assignee: []
 created_date: '2025-09-06 22:11'
+updated_date: '2026-05-23 03:06'
 labels: []
 dependencies: []
+ordinal: 33000
 ---
 
 ## Description
 
+<!-- SECTION:DESCRIPTION:BEGIN -->
 Background
 
 The web app supports deep links for Documentation and Decisions using SEO‑friendly routes like `/documentation/:id/:title` and `/decisions/:id/:title` that load the item and update the URL accordingly (see `App.tsx`, `DocumentationDetail`, `DecisionDetail`, and `sanitizeUrlTitle`).
@@ -41,6 +44,7 @@ Out of scope
 
 - No separate per‑task detail page.
 - No share button UI changes (the address bar URL is sufficient for sharing).
+<!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->

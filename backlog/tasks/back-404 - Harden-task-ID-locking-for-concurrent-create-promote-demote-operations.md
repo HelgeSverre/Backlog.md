@@ -4,9 +4,10 @@ title: Harden task ID locking for concurrent create/promote/demote operations
 status: Done
 assignee: []
 created_date: '2026-03-17 14:07'
-updated_date: '2026-03-17 14:15'
+updated_date: '2026-04-19 02:02'
 labels: []
 dependencies: []
+ordinal: 28000
 ---
 
 ## Description

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-03-01 20:26'
-updated_date: '2026-03-01 20:43'
+updated_date: '2026-04-19 02:02'
 labels:
   - cli
   - mcp
@@ -19,6 +19,7 @@ references:
   - /Users/alex/projects/Backlog.md/src/mcp/tools/tasks/handlers.ts
   - 'https://github.com/MrLesk/Backlog.md/issues/546'
 priority: medium
+ordinal: 31000
 ---
 
 ## Description

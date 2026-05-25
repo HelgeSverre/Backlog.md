@@ -5,12 +5,13 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-01-15 21:25'
-updated_date: '2026-01-15 21:42'
+updated_date: '2026-04-19 02:02'
 labels:
   - bug
   - mcp
 dependencies: []
 priority: high
+ordinal: 84000
 ---
 
 ## Description

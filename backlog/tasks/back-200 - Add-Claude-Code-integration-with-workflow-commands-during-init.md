@@ -4,7 +4,7 @@ title: Add Claude Code integration with workflow commands during init
 status: To Do
 assignee: []
 created_date: '2025-07-23'
-updated_date: '2025-09-06 21:22'
+updated_date: '2026-05-23 03:06'
 labels:
   - enhancement
   - developer-experience
@@ -12,13 +12,16 @@ dependencies:
   - task-24.1
   - task-208
 priority: medium
+ordinal: 23000
 ---
 
 ## Description
 
+<!-- SECTION:DESCRIPTION:BEGIN -->
 Enable users to leverage Claude Code's custom commands feature by generating a .claude directory with pre-configured workflow prompts when running 'backlog init'. This will streamline common backlog.md workflows like parsing PRDs, planning tasks, managing branches, and conducting code reviews.
 
 Based on contribution from PR #235: https://github.com/MrLesk/Backlog.md/pull/235
+<!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->

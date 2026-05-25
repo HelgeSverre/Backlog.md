@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-01-23 04:01'
-updated_date: '2026-01-23 04:22'
+updated_date: '2026-04-19 02:02'
 labels: []
 dependencies: []
 references:
@@ -13,6 +13,7 @@ references:
   - src/mcp/server.ts
   - src/core/content-store.ts
   - src/core/backlog.ts
+ordinal: 59000
 ---
 
 ## Description

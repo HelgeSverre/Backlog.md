@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-02-22 17:22'
-updated_date: '2026-02-22 17:22'
+updated_date: '2026-04-19 02:02'
 labels:
   - bug
   - web-ui
@@ -15,6 +15,7 @@ references:
   - 'https://github.com/MrLesk/Backlog.md/issues/543'
   - 'https://github.com/MrLesk/Backlog.md/pull/544'
 priority: high
+ordinal: 33000
 ---
 
 ## Description

@@ -124,6 +124,22 @@ afterEach(() => {
 });
 
 describe("TaskList labels filter menu", () => {
+	it("renders compact filter controls", () => {
+		const container = renderTaskList();
+		const taskListRoot = container.querySelector("[data-density='compact']");
+		const searchInput = container.querySelector("input[placeholder='Search tasks']");
+		const selects = Array.from(container.querySelectorAll("select"));
+
+		expect(taskListRoot).toBeTruthy();
+		expect((taskListRoot as HTMLDivElement).className).not.toContain("container");
+		expect(searchInput).toBeTruthy();
+		expect((searchInput as HTMLInputElement).className).toContain("h-9");
+		expect(selects).not.toHaveLength(0);
+		for (const select of selects) {
+			expect((select as HTMLSelectElement).className).toContain("h-9");
+		}
+	});
+
 	it("renders the labels menu above the sticky table header", async () => {
 		const container = renderTaskList();
 		const labelsButton = getLabelsButton(container);

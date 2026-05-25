@@ -5,14 +5,15 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-01-14 19:54'
-updated_date: '2026-01-14 20:14'
+updated_date: '2026-04-19 02:02'
 labels:
   - bug
   - refactor
   - tdd
 dependencies: []
-parent_task_id: '345'
+parent_task_id: TASK-345
 priority: high
+ordinal: 88000
 ---
 
 ## Description

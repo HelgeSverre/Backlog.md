@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-03-01 20:09'
-updated_date: '2026-03-01 20:54'
+updated_date: '2026-04-19 02:02'
 labels:
   - cli
   - tui
@@ -17,6 +17,7 @@ references:
   - /Users/alex/projects/Backlog.md/src/ui/unified-view.ts
   - /Users/alex/projects/Backlog.md/src/utils/task-search.ts
 priority: medium
+ordinal: 30000
 ---
 
 ## Description

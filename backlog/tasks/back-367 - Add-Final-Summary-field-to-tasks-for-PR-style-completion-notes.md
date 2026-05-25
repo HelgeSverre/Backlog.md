@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-01-18 12:16'
-updated_date: '2026-01-19 19:16'
+updated_date: '2026-04-19 02:02'
 labels:
   - enhancement
   - core
@@ -23,6 +23,7 @@ documentation:
   - src/markdown/section-titles.ts
   - src/guidelines/mcp/task-finalization.md
 priority: medium
+ordinal: 66000
 ---
 
 ## Description

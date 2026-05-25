@@ -4,7 +4,7 @@ title: Update documentation and tests for sequences
 status: To Do
 assignee: []
 created_date: '2025-07-27'
-updated_date: '2025-08-26 16:47'
+updated_date: '2026-05-23 03:06'
 labels:
   - sequences
   - documentation
@@ -14,11 +14,14 @@ dependencies:
   - task-214
   - task-215
   - task-217
+ordinal: 25000
 ---
 
 ## Description
 
+<!-- SECTION:DESCRIPTION:BEGIN -->
 Ensure users and developers understand how sequences work across all interfaces and that the new feature is covered by tests and documentation.
+<!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->

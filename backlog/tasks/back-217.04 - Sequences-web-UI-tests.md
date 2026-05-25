@@ -4,16 +4,19 @@ title: 'Sequences web UI: tests'
 status: To Do
 assignee: []
 created_date: '2025-08-23 19:13'
-updated_date: '2025-08-26 16:47'
+updated_date: '2026-05-23 03:06'
 labels:
   - sequences
 dependencies: []
 parent_task_id: BACK-217
+ordinal: 32000
 ---
 
 ## Description
 
+<!-- SECTION:DESCRIPTION:BEGIN -->
 Add tests verifying sequences render correctly and move flows trigger appropriate API calls and UI updates.
+<!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->

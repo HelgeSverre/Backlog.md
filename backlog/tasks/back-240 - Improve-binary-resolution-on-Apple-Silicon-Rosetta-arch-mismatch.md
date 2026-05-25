@@ -5,16 +5,19 @@ status: To Do
 assignee:
   - '@codex'
 created_date: '2025-08-17 17:00'
+updated_date: '2026-05-23 03:06'
 labels:
   - packaging
   - bug
   - macos
 dependencies: []
 priority: high
+ordinal: 29000
 ---
 
 ## Description
 
+<!-- SECTION:DESCRIPTION:BEGIN -->
 On M1/M2 Macs, users can have Node/Bun running under Rosetta (x64) while the OS/CPU is arm64. This can cause the wrapper to resolve the wrong platform package or for the package manager to install only one variant, leading to errors like "illegal hardware instruction" or "Binary package not installed..." (see #265).
 
 Goals:
@@ -29,6 +32,7 @@ Scope (MVP):
 - README note: Apple Silicon troubleshooting steps and how to verify/install matching architecture for Node/Bun/Homebrew.
 
 Out of scope: universal binaries.
+<!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->

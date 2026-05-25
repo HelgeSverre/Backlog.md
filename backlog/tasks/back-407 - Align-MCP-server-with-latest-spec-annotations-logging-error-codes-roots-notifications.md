@@ -7,10 +7,11 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-03-21 13:15'
-updated_date: '2026-03-21 13:34'
+updated_date: '2026-04-19 02:02'
 labels: []
 dependencies: []
 priority: high
+ordinal: 25000
 ---
 
 ## Description

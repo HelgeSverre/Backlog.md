@@ -5,12 +5,13 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-03-14 19:55'
-updated_date: '2026-03-21 13:19'
+updated_date: '2026-04-19 02:02'
 labels: []
 dependencies: []
 references:
   - 'https://github.com/MrLesk/Backlog.md/issues/334'
   - 'https://github.com/MrLesk/Backlog.md/issues/215'
+ordinal: 26000
 ---
 
 ## Description

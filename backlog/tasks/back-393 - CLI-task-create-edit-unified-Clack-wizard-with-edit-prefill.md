@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-02-20 23:29'
-updated_date: '2026-02-21 20:02'
+updated_date: '2026-04-19 02:02'
 labels: []
 dependencies: []
 references:
@@ -17,6 +17,7 @@ references:
   - src/test/definition-of-done-cli.test.ts
   - src/test/cli-plain-create-edit.test.ts
 priority: medium
+ordinal: 38000
 ---
 
 ## Description

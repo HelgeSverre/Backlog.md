@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-02-22 12:41'
-updated_date: '2026-02-22 13:24'
+updated_date: '2026-04-19 02:02'
 labels:
   - bug
   - tui
@@ -23,6 +23,7 @@ documentation:
   - 'https://github.com/oven-sh/bun/issues/23536'
   - 'https://github.com/oven-sh/bun/releases/tag/bun-v1.3.9'
 priority: high
+ordinal: 34000
 ---
 
 ## Description

@@ -5,13 +5,14 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-02-25 09:00'
-updated_date: '2026-03-01 20:16'
+updated_date: '2026-04-19 02:02'
 labels:
   - tui
   - filter
   - milestone
   - enhancement
 dependencies: []
+ordinal: 32000
 ---
 
 ## Description
