@@ -46,10 +46,10 @@ const TaskCard: React.FC<TaskCardProps> = ({ task, onEdit, onDragStart, onDragEn
 
   const getPriorityIndicatorClass = (priority?: string) => {
     switch (priority) {
-      case 'high': return 'bg-red-500 dark:bg-red-400';
-      case 'medium': return 'bg-yellow-500 dark:bg-yellow-400';
-      case 'low': return 'bg-green-500 dark:bg-green-400';
-      default: return 'bg-neutral-300 dark:bg-neutral-600';
+      case 'high': return 'bg-priority-high';
+      case 'medium': return 'bg-priority-medium';
+      case 'low': return 'bg-priority-low';
+      default: return 'bg-surface-muted-strong';
     }
   };
 
@@ -71,9 +71,9 @@ const TaskCard: React.FC<TaskCardProps> = ({ task, onEdit, onDragStart, onDragEn
 
   const getPriorityBadge = (priority?: string) => {
     switch (priority) {
-      case 'high': return { bg: 'bg-red-100 dark:bg-red-900/40', text: 'text-red-700 dark:text-red-300', label: 'High' };
-      case 'medium': return { bg: 'bg-yellow-100 dark:bg-yellow-900/40', text: 'text-yellow-700 dark:text-yellow-300', label: 'Med' };
-      case 'low': return { bg: 'bg-green-100 dark:bg-green-900/40', text: 'text-green-700 dark:text-green-300', label: 'Low' };
+      case 'high': return { bg: 'bg-priority-high-soft', text: 'text-priority-high', label: 'High' };
+      case 'medium': return { bg: 'bg-priority-medium-soft', text: 'text-priority-medium', label: 'Med' };
+      case 'low': return { bg: 'bg-priority-low-soft', text: 'text-priority-low', label: 'Low' };
       default: return null;
     }
   };
@@ -82,19 +82,19 @@ const TaskCard: React.FC<TaskCardProps> = ({ task, onEdit, onDragStart, onDragEn
     <div className="relative">
       {/* Branch tooltip when trying to drag cross-branch task */}
       {showBranchTooltip && isFromOtherBranch && (
-        <div className="absolute -top-12 left-1/2 z-50 -translate-x-1/2 transform whitespace-nowrap rounded-md bg-neutral-950 px-3 py-2 text-xs text-white shadow-lg dark:bg-neutral-800">
+        <div className="absolute -top-12 left-1/2 z-50 -translate-x-1/2 transform whitespace-nowrap rounded-md bg-surface-inverse px-3 py-2 text-xs text-foreground-inverse shadow-lg">
           <div className="flex items-center gap-1">
-            <svg className="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-3.5 h-3.5 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
             </svg>
-            Switch to <span className="font-semibold text-amber-300">{task.branch}</span> branch to move this task
+            Switch to <span className="font-semibold text-warning">{task.branch}</span> branch to move this task
           </div>
-          <div className="absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2 translate-y-1/2 rotate-45 transform bg-neutral-950 dark:bg-neutral-800"></div>
+          <div className="absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2 translate-y-1/2 rotate-45 transform bg-surface-inverse"></div>
         </div>
       )}
 
       <div
-        className={`mb-2 rounded-md bg-white p-2.5 shadow-sm transition-all duration-200 dark:bg-neutral-900 ${
+        className={`mb-2 rounded-md bg-surface p-2.5 shadow-sm transition-all duration-200 ${
           isFromOtherBranch
             ? 'cursor-not-allowed opacity-75'
             : 'cursor-pointer hover:shadow-md dark:hover:shadow-lg'
@@ -108,7 +108,7 @@ const TaskCard: React.FC<TaskCardProps> = ({ task, onEdit, onDragStart, onDragEn
       >
         {/* Cross-branch indicator banner */}
         {isFromOtherBranch && (
-          <div className="-mx-0.5 -mt-0.5 mb-2 flex items-center gap-1.5 rounded-t-md border-b border-amber-200 bg-amber-50 px-2 py-1 text-xs text-amber-700 dark:border-amber-700 dark:bg-amber-900/30 dark:text-amber-300">
+          <div className="-mx-0.5 -mt-0.5 mb-2 flex items-center gap-1.5 rounded-t-md border-b border-warning-soft bg-warning-soft px-2 py-1 text-xs text-warning">
             <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
             </svg>
@@ -126,7 +126,7 @@ const TaskCard: React.FC<TaskCardProps> = ({ task, onEdit, onDragStart, onDragEn
               aria-hidden="true"
               className={`h-2 w-2 flex-shrink-0 rounded-full ${getPriorityIndicatorClass(task.priority)}`}
             />
-            <span className="font-mono text-[11px] text-neutral-500 transition-colors duration-200 dark:text-neutral-500">{task.id}</span>
+            <span className="font-mono text-[11px] text-foreground-subtle transition-colors duration-200">{task.id}</span>
           </div>
           {(() => {
             const badge = getPriorityBadge(task.priority);
@@ -141,8 +141,8 @@ const TaskCard: React.FC<TaskCardProps> = ({ task, onEdit, onDragStart, onDragEn
         {/* Title */}
         <h4 className={`line-clamp-2 text-sm font-semibold transition-colors duration-200 ${
           isFromOtherBranch
-            ? 'text-neutral-600 dark:text-neutral-400'
-            : 'text-neutral-900 dark:text-neutral-100'
+            ? 'text-foreground-muted'
+            : 'text-foreground'
         }`}>
           {task.title}
         </h4>
@@ -153,13 +153,13 @@ const TaskCard: React.FC<TaskCardProps> = ({ task, onEdit, onDragStart, onDragEn
             {task.labels.slice(0, 3).map(label => (
               <span
                 key={label}
-                className="inline-block rounded px-1.5 py-0.5 text-[10px] text-neutral-600 transition-colors duration-200 dark:bg-neutral-800 dark:text-neutral-300 bg-neutral-100"
+                className="inline-block rounded px-1.5 py-0.5 text-[10px] text-foreground-muted transition-colors duration-200 bg-surface-muted"
               >
                 {label}
               </span>
             ))}
             {task.labels.length > 3 && (
-               <span className="inline-block px-1.5 py-0.5 text-[10px] text-neutral-400 dark:text-neutral-500">
+               <span className="inline-block px-1.5 py-0.5 text-[10px] text-foreground-subtle">
                 +{task.labels.length - 3}
               </span>
             )}
@@ -167,7 +167,7 @@ const TaskCard: React.FC<TaskCardProps> = ({ task, onEdit, onDragStart, onDragEn
         )}
 
         {/* Footer with date */}
-        <div className="mt-2 flex items-center justify-between border-t border-neutral-100 pt-1.5 text-[10px] text-neutral-400 transition-colors duration-200 dark:border-neutral-800 dark:text-neutral-500">
+        <div className="mt-2 flex items-center justify-between border-t border-border pt-1.5 text-[10px] text-foreground-subtle transition-colors duration-200">
           <span>{formatRelativeDate(task.createdDate)}</span>
           {task.assignee.length > 0 && (
             <span className="truncate max-w-[80px]" title={task.assignee.join(', ')}>

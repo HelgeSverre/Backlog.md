@@ -12,7 +12,7 @@ interface MilestoneTaskRowProps {
 }
 
 const DragHandle = () => (
-	<svg className="w-4 h-4 text-gray-400 cursor-grab active:cursor-grabbing" viewBox="0 0 24 24" fill="currentColor">
+	<svg className="h-4 w-4 cursor-grab text-foreground-subtle active:cursor-grabbing" viewBox="0 0 24 24" fill="currentColor">
 		<circle cx="9" cy="6" r="1.5" />
 		<circle cx="15" cy="6" r="1.5" />
 		<circle cx="9" cy="12" r="1.5" />
@@ -36,20 +36,20 @@ const MilestoneTaskRow: React.FC<MilestoneTaskRowProps> = ({
 		onDragStart={(event) => onDragStart(event, task)}
 		onDragEnd={onDragEnd}
 		onClick={() => onEditTask(task)}
-		className="group grid grid-cols-[auto_auto_1fr_auto_auto] gap-3 items-center px-3 py-2.5 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors cursor-pointer"
+		className="group grid grid-cols-[auto_auto_1fr_auto_auto] items-center gap-3 px-3 py-2.5 transition-colors cursor-pointer hover:bg-surface-muted"
 	>
 		<div className="w-6 flex justify-center opacity-40 group-hover:opacity-100 transition-opacity">
 			<DragHandle />
 		</div>
 
-		<div className={`w-24 text-xs font-mono text-gray-500 dark:text-gray-400 whitespace-nowrap ${isDone ? "opacity-60" : ""}`}>
+		<div className={`w-24 text-xs font-mono text-foreground-subtle whitespace-nowrap ${isDone ? "opacity-60" : ""}`}>
 			{task.id}
 		</div>
 
 		<div className={`min-w-0 overflow-hidden ${isDone ? "opacity-60" : ""}`}>
 			<span
 				className={`text-sm truncate block whitespace-nowrap ${
-					isDone ? "line-through text-gray-500" : "text-gray-900 dark:text-gray-100"
+					isDone ? "line-through text-foreground-subtle" : "text-foreground"
 				}`}
 			>
 				{task.title}
@@ -66,7 +66,7 @@ const MilestoneTaskRow: React.FC<MilestoneTaskRowProps> = ({
 					{task.priority}
 				</span>
 			) : (
-				<span className="text-xs text-gray-300 dark:text-gray-600">—</span>
+				<span className="text-xs text-foreground-subtle">—</span>
 			)}
 		</div>
 	</div>

@@ -330,13 +330,13 @@ const SideNavigation = memo(function SideNavigation({
 
 	return (
 		<ErrorBoundary>
-			<div className={`relative z-10 flex min-h-full flex-col border-r border-neutral-200 bg-neutral-50/95 transition-all duration-300 dark:border-neutral-800 dark:bg-neutral-950 ${isCollapsed ? 'w-14' : 'w-72 min-w-72'}`}>
+			<div className={`relative z-10 flex min-h-full flex-col border-r border-border bg-canvas/95 transition-all duration-300 ${isCollapsed ? 'w-14' : 'w-72 min-w-72'}`}>
 			{/* Search Bar */}
-			<div className={`${isCollapsed ? 'px-2' : 'px-3'} relative flex h-16 items-center border-b border-neutral-200 dark:border-neutral-800`}>
+			<div className={`${isCollapsed ? 'px-2' : 'px-3'} relative flex h-16 items-center border-b border-border`}>
 				{/* Collapse Toggle Button - Always positioned on the border */}
 				<button
 					onClick={toggleCollapse}
-					className="absolute -right-3 top-1/2 z-10 flex h-6 w-6 -translate-y-1/2 transform items-center justify-center rounded-circle border border-neutral-200 bg-white text-neutral-400 shadow-sm transition-all duration-200 hover:shadow-md hover:text-neutral-600 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-500 dark:hover:text-neutral-300"
+					className="absolute -right-3 top-1/2 z-10 flex h-6 w-6 -translate-y-1/2 transform items-center justify-center rounded-circle border border-border bg-surface text-foreground-subtle shadow-sm transition-all duration-200 hover:shadow-md hover:text-foreground-muted"
 					aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
 					title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
 				>
@@ -346,7 +346,7 @@ const SideNavigation = memo(function SideNavigation({
 				{!isCollapsed ? (
 					<div className="flex items-center w-full">
 						<div className="relative flex-1">
-							<div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-neutral-400 dark:text-neutral-500">
+							<div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-foreground-subtle">
 								<Icons.Search />
 							</div>
 							<input
@@ -355,12 +355,12 @@ const SideNavigation = memo(function SideNavigation({
 								placeholder="Search (⌘K)..."
 								value={searchQuery}
 								onChange={(e) => setSearchQuery(e.target.value)}
-								className="h-9 w-full rounded-lg border border-neutral-300 bg-white py-2 pl-10 pr-8 text-sm text-neutral-900 placeholder-neutral-500 transition-colors duration-200 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-stone-500 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder-neutral-400 dark:focus:ring-stone-400"
+								className="h-9 w-full rounded-lg border border-border-strong bg-surface py-2 pl-10 pr-8 text-sm text-foreground placeholder-foreground-subtle transition-colors duration-200 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-focus"
 							/>
 								{searchQuery && (
 									<button
 										onClick={() => setSearchQuery('')}
-										className="absolute inset-y-0 right-0 pr-3 flex items-center text-neutral-400 dark:text-neutral-500 hover:text-neutral-600 dark:hover:text-neutral-300 transition-colors duration-200"
+										className="absolute inset-y-0 right-0 pr-3 flex items-center text-foreground-subtle hover:text-foreground-muted transition-colors duration-200"
 									>
 										<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 											<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -373,7 +373,7 @@ const SideNavigation = memo(function SideNavigation({
 						<div className="flex items-center justify-center">
 							<button
 								onClick={() => setIsCollapsed(false)}
-								className="flex items-center justify-center rounded-lg p-2 text-neutral-600 transition-colors duration-200 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-900"
+								className="flex items-center justify-center rounded-lg p-2 text-foreground-muted transition-colors duration-200 hover:bg-surface-muted"
 								title="Search (⌘K)"
 							>
 								<Icons.Search />
@@ -384,11 +384,11 @@ const SideNavigation = memo(function SideNavigation({
 
 			{/* Unified Search Results */}
 			{!isCollapsed && searchQuery.trim() && unifiedSearchResults.length > 0 && (
-				<div className="border-b border-neutral-200 p-3 dark:border-neutral-800">
+				<div className="border-b border-border p-3">
 					<div className="flex items-center justify-between mb-3">
-						<h3 className="text-sm font-medium text-neutral-900 dark:text-neutral-100">Search Results</h3>
+						<h3 className="text-sm font-medium text-foreground">Search Results</h3>
 						{isSearching && (
-							<span className="text-xs text-neutral-500 dark:text-neutral-400">Searching…</span>
+							<span className="text-xs text-foreground-subtle">Searching…</span>
 						)}
 					</div>
 					<div className="space-y-1">
@@ -409,28 +409,28 @@ const SideNavigation = memo(function SideNavigation({
 							};
 
 							const getResultIcon = () => {
-								if (result.type === 'document') return <span className="text-green-500"><Icons.DocumentPage /></span>;
-								if (result.type === 'decision') return <span className="text-stone-500"><Icons.DecisionPage /></span>;
-								return <span className="text-purple-500"><Icons.Tasks /></span>;
+								if (result.type === 'document') return <span className="text-success"><Icons.DocumentPage /></span>;
+								if (result.type === 'decision') return <span className="text-info"><Icons.DecisionPage /></span>;
+								return <span className="text-brand"><Icons.Tasks /></span>;
 							};
 
 							return (
 								<NavLink
 									key={`${result.type}-${item.id}-${index}`}
 									to={getResultLink()}
-									className="flex items-center space-x-3 rounded-lg px-3 py-2 text-sm text-neutral-900 transition-colors duration-200 hover:bg-neutral-100 dark:text-neutral-100 dark:hover:bg-neutral-900"
+									className="flex items-center space-x-3 rounded-lg px-3 py-2 text-sm text-foreground transition-colors duration-200 hover:bg-surface-muted"
 								>
 									{getResultIcon()}
 									<div className="flex-1 min-w-0">
 										<div className="font-medium truncate">
 											{item.title}
 										</div>
-										<div className="text-xs text-neutral-500 dark:text-neutral-400 truncate">
+										<div className="text-xs text-foreground-subtle truncate">
 											{result.type.charAt(0).toUpperCase() + result.type.slice(1)} • {item.id}
 										</div>
 									</div>
 									{result.score !== null && (
-										<div className="text-xs text-neutral-400 dark:text-neutral-500">
+										<div className="text-xs text-foreground-subtle">
 											{`${Math.round((1 - result.score) * 100)}%`}
 										</div>
 									)}
@@ -442,13 +442,13 @@ const SideNavigation = memo(function SideNavigation({
 			)}
 
 			{!isCollapsed && searchQuery.trim() && unifiedSearchResults.length === 0 && !isSearching && !searchError && (
-				<div className="border-b border-neutral-200 px-3 py-2 text-sm text-neutral-600 dark:border-neutral-800 dark:text-neutral-300">
+				<div className="border-b border-border px-3 py-2 text-sm text-foreground-muted">
 					No matching results
 				</div>
 			)}
 
 			{!isCollapsed && searchQuery.trim() && searchError && (
-				<div className="border-b border-neutral-200 px-3 py-2 text-sm text-red-600 dark:border-neutral-800 dark:text-red-400">
+				<div className="border-b border-border px-3 py-2 text-sm text-danger">
 					{searchError}
 				</div>
 			)}
@@ -463,12 +463,12 @@ const SideNavigation = memo(function SideNavigation({
 				{/* Error State */}
 				{error && !isLoading && !isCollapsed && (
 					<div className="px-3 py-3">
-						<div className="text-center p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
-							<p className="text-sm text-red-700 dark:text-red-400 mb-2">Failed to load navigation</p>
+						<div className="text-center rounded-lg border border-danger-soft bg-danger-soft p-4">
+							<p className="mb-2 text-sm text-danger">Failed to load navigation</p>
 								{onRetry && (
 									<button
 										onClick={onRetry}
-										className="text-xs px-3 py-1 bg-red-600 dark:bg-red-700 text-white rounded hover:bg-red-700 dark:hover:bg-red-600 transition-colors duration-200"
+										className="rounded bg-danger px-3 py-1 text-xs text-foreground-inverse transition-colors duration-200 hover:bg-danger-emphasis"
 									>
 										Retry
 									</button>
@@ -480,9 +480,9 @@ const SideNavigation = memo(function SideNavigation({
 				{/* Tasks Section - Hidden in collapsed state and when loading */}
 				{!isCollapsed && !isLoading && (
 					<div className="px-3 py-3">
-						<div className="flex items-center space-x-3 text-neutral-700 dark:text-neutral-300">
-							<span className="text-neutral-500 dark:text-neutral-400"><Icons.Tasks /></span>
-							<span className="text-sm font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 whitespace-nowrap">Tasks ({tasks.length})</span>
+						<div className="flex items-center space-x-3 text-foreground-muted">
+							<span className="text-foreground-subtle"><Icons.Tasks /></span>
+							<span className="text-sm font-semibold uppercase tracking-wider text-foreground-muted whitespace-nowrap">Tasks ({tasks.length})</span>
 						</div>
 					</div>
 				)}
@@ -496,8 +496,8 @@ const SideNavigation = memo(function SideNavigation({
 							className={({ isActive }) =>
 								`flex items-center rounded-lg px-2.5 py-1.5 transition-colors duration-200 ${
 									isActive
-										? 'bg-blue-50 text-blue-600 font-medium dark:bg-blue-600/20 dark:text-blue-400'
-										: 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-900 dark:hover:text-neutral-100'
+										? 'bg-brand-soft text-brand font-medium'
+										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
 								}`
 							}
 						>
@@ -511,8 +511,8 @@ const SideNavigation = memo(function SideNavigation({
 							className={({ isActive }) =>
 								`flex items-center rounded-lg px-2.5 py-1.5 transition-colors duration-200 ${
 									isActive
-										? 'bg-blue-50 text-blue-600 font-medium dark:bg-blue-600/20 dark:text-blue-400'
-										: 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-900 dark:hover:text-neutral-100'
+										? 'bg-brand-soft text-brand font-medium'
+										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
 								}`
 							}
 						>
@@ -526,8 +526,8 @@ const SideNavigation = memo(function SideNavigation({
 							className={({ isActive }) =>
 								`flex items-center rounded-lg px-2.5 py-1.5 transition-colors duration-200 ${
 									isActive
-										? 'bg-blue-50 text-blue-600 font-medium dark:bg-blue-600/20 dark:text-blue-400'
-										: 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-900 dark:hover:text-neutral-100'
+										? 'bg-brand-soft text-brand font-medium'
+										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
 								}`
 							}
 						>
@@ -541,8 +541,8 @@ const SideNavigation = memo(function SideNavigation({
 							className={({ isActive }) =>
 								`flex items-center rounded-lg px-2.5 py-1.5 transition-colors duration-200 ${
 									isActive
-										? 'bg-blue-50 text-blue-600 font-medium dark:bg-blue-600/20 dark:text-blue-400'
-										: 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-900 dark:hover:text-neutral-100'
+										? 'bg-brand-soft text-brand font-medium'
+										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
 								}`
 							}
 						>
@@ -556,8 +556,8 @@ const SideNavigation = memo(function SideNavigation({
 							className={({ isActive }) =>
 								`flex items-center rounded-lg px-2.5 py-1.5 transition-colors duration-200 ${
 									isActive
-										? 'bg-blue-50 text-blue-600 font-medium dark:bg-blue-600/20 dark:text-blue-400'
-										: 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-900 dark:hover:text-neutral-100'
+										? 'bg-brand-soft text-brand font-medium'
+										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
 								}`
 							}
 						>
@@ -570,7 +570,7 @@ const SideNavigation = memo(function SideNavigation({
 				{!isCollapsed && !isLoading && (
 					<>
 						{/* Divider between Tasks and Documents */}
-						<div className="mx-3 my-2 border-t border-neutral-200 dark:border-neutral-800"></div>
+						<div className="mx-3 my-2 border-t border-border"></div>
 						
 						{/* Documents Section */}
 						<div className="px-3 py-3">
@@ -578,17 +578,17 @@ const SideNavigation = memo(function SideNavigation({
 									<div className="flex items-center space-x-3">
 										<button
 											onClick={() => setIsDocsCollapsed(!isDocsCollapsed)}
-											className="p-1 text-neutral-400 dark:text-neutral-500 hover:text-neutral-600 dark:hover:text-neutral-300 rounded transition-colors duration-200"
+											className="p-1 text-foreground-subtle hover:text-foreground-muted rounded transition-colors duration-200"
 											title={isDocsCollapsed ? "Expand documents" : "Collapse documents"}
 										>
 											{isDocsCollapsed ? <Icons.ChevronRight /> : <Icons.ChevronDown />}
 									</button>
-									<span className="text-neutral-500 dark:text-neutral-400"><Icons.Document /></span>
-									<span className="text-sm font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 whitespace-nowrap">Documents ({docs.length})</span>
+									<span className="text-foreground-subtle"><Icons.Document /></span>
+									<span className="text-sm font-semibold uppercase tracking-wider text-foreground-muted whitespace-nowrap">Documents ({docs.length})</span>
 								</div>
 									<button
 										onClick={handleCreateDocument}
-										className="rounded p-1 text-neutral-400 transition-colors duration-200 hover:bg-neutral-100 hover:text-neutral-600 dark:text-neutral-500 dark:hover:bg-neutral-900 dark:hover:text-neutral-300"
+										className="rounded p-1 text-foreground-subtle transition-colors duration-200 hover:bg-surface-muted hover:text-foreground-muted"
 										title="Create new document"
 									>
 										<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -602,7 +602,7 @@ const SideNavigation = memo(function SideNavigation({
 							{!isDocsCollapsed && (
 								<div className="space-y-1">
 									{filteredDocs.length === 0 ? (
-										<p className="px-3 py-2 text-sm text-neutral-500 dark:text-neutral-400">No documents</p>
+										<p className="px-3 py-2 text-sm text-foreground-subtle">No documents</p>
 									) : (
 										filteredDocs.map((doc) => (
 											<NavLink
@@ -611,12 +611,12 @@ const SideNavigation = memo(function SideNavigation({
 												className={({ isActive }) =>
 													`flex items-center space-x-3 px-3 py-2 text-sm rounded-lg transition-colors duration-200 ${
 														isActive
-															? 'bg-blue-50 text-blue-600 font-medium dark:bg-blue-600/20 dark:text-blue-400'
-															: 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-900 hover:text-neutral-900 dark:hover:text-neutral-100'
+															? 'bg-brand-soft text-brand font-medium'
+															: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
 													}`
 												}
 											>
-												<span className="text-neutral-400 dark:text-neutral-500"><Icons.DocumentPage /></span>
+												<span className="text-foreground-subtle"><Icons.DocumentPage /></span>
 												<span className="truncate">{doc.title}</span>
 											</NavLink>
 										))
@@ -626,7 +626,7 @@ const SideNavigation = memo(function SideNavigation({
 						</div>
 
 						{/* Divider between Documents and Decisions */}
-						<div className="mx-3 my-2 border-t border-neutral-200 dark:border-neutral-800"></div>
+						<div className="mx-3 my-2 border-t border-border"></div>
 
 						{/* Decisions Section */}
 						<div className="px-3 py-3">
@@ -634,19 +634,19 @@ const SideNavigation = memo(function SideNavigation({
 									<div className="flex items-center space-x-3">
 										<button
 											onClick={() => setIsDecisionsCollapsed(!isDecisionsCollapsed)}
-											className="p-1 text-neutral-400 dark:text-neutral-500 hover:text-neutral-600 dark:hover:text-neutral-300 rounded transition-colors duration-200"
+											className="p-1 text-foreground-subtle hover:text-foreground-muted rounded transition-colors duration-200"
 											title={isDecisionsCollapsed ? "Expand decisions" : "Collapse decisions"}
 										>
 											{isDecisionsCollapsed ? <Icons.ChevronRight /> : <Icons.ChevronDown />}
 									</button>
-									<span className="text-neutral-500 dark:text-neutral-400"><Icons.Decision /></span>
-									<span className="text-sm font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 whitespace-nowrap">Decisions ({decisions.length})</span>
+									<span className="text-foreground-subtle"><Icons.Decision /></span>
+									<span className="text-sm font-semibold uppercase tracking-wider text-foreground-muted whitespace-nowrap">Decisions ({decisions.length})</span>
 								</div>
 								{/* Temporarily hidden - decisions editing not ready */}
 								{/*{false && (*/}
 								{/*	<button*/}
 								{/*		onClick={handleCreateDecision}*/}
-								{/*		className="p-1 text-neutral-400 hover:text-neutral-600 hover:bg-neutral-100 rounded transition-colors cursor-pointer"*/}
+								{/*		className="rounded p-1 text-foreground-subtle transition-colors cursor-pointer hover:bg-surface-muted hover:text-foreground-muted"*/}
 								{/*		title="Create new decision"*/}
 								{/*	>*/}
 								{/*		<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">*/}
@@ -661,7 +661,7 @@ const SideNavigation = memo(function SideNavigation({
 							{!isDecisionsCollapsed && (
 								<div className="space-y-1">
 									{filteredDecisions.length === 0 ? (
-										<p className="px-3 py-2 text-sm text-neutral-500 dark:text-neutral-400">No decisions</p>
+										<p className="px-3 py-2 text-sm text-foreground-subtle">No decisions</p>
 									) : (
 										filteredDecisions.map((decision) => (
 											<NavLink
@@ -670,12 +670,12 @@ const SideNavigation = memo(function SideNavigation({
 												className={({ isActive }) =>
 													`flex items-center space-x-3 px-3 py-2 text-sm rounded-lg transition-colors duration-200 ${
 														isActive
-															? 'bg-blue-50 text-blue-600 font-medium dark:bg-blue-600/20 dark:text-blue-400'
-															: 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-900 hover:text-neutral-900 dark:hover:text-neutral-100'
+															? 'bg-brand-soft text-brand font-medium'
+															: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
 													}`
 												}
 											>
-												<span className="text-neutral-400 dark:text-neutral-500"><Icons.DecisionPage /></span>
+												<span className="text-foreground-subtle"><Icons.DecisionPage /></span>
 												<span className="truncate">{decision.title}</span>
 											</NavLink>
 										))
@@ -695,8 +695,8 @@ const SideNavigation = memo(function SideNavigation({
 							className={({ isActive }) =>
 								`flex items-center justify-center rounded-md p-2.5 transition-colors duration-200 ${
 									isActive
-										? 'bg-blue-50 text-blue-700 dark:bg-blue-600/20 dark:text-blue-400'
-										: 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-900 dark:hover:text-neutral-100'
+										? 'bg-brand-soft text-brand'
+										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
 								}`
 							}
 						>
@@ -711,8 +711,8 @@ const SideNavigation = memo(function SideNavigation({
 							className={({ isActive }) =>
 								`flex items-center justify-center rounded-md p-2.5 transition-colors duration-200 ${
 									isActive
-										? 'bg-blue-50 text-blue-700 dark:bg-blue-600/20 dark:text-blue-400'
-										: 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-900 dark:hover:text-neutral-100'
+										? 'bg-brand-soft text-brand'
+										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
 								}`
 							}
 						>
@@ -728,8 +728,8 @@ const SideNavigation = memo(function SideNavigation({
 							className={({ isActive }) =>
 								`flex items-center justify-center rounded-md p-2.5 transition-colors duration-200 ${
 									isActive
-										? 'bg-blue-50 text-blue-700 dark:bg-blue-600/20 dark:text-blue-400'
-										: 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-900 dark:hover:text-neutral-100'
+										? 'bg-brand-soft text-brand'
+										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
 								}`
 							}
 						>
@@ -745,8 +745,8 @@ const SideNavigation = memo(function SideNavigation({
 							className={({ isActive }) =>
 								`flex items-center justify-center rounded-md p-2.5 transition-colors duration-200 ${
 									isActive
-										? 'bg-blue-50 text-blue-700 dark:bg-blue-600/20 dark:text-blue-400'
-										: 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-900 dark:hover:text-neutral-100'
+										? 'bg-brand-soft text-brand'
+										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
 								}`
 							}
 						>
@@ -762,8 +762,8 @@ const SideNavigation = memo(function SideNavigation({
 							className={({ isActive }) =>
 								`flex items-center justify-center rounded-md p-2.5 transition-colors duration-200 ${
 									isActive
-										? 'bg-blue-50 text-blue-700 dark:bg-blue-600/20 dark:text-blue-400'
-										: 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-900 dark:hover:text-neutral-100'
+										? 'bg-brand-soft text-brand'
+										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
 								}`
 							}
 						>
@@ -780,8 +780,8 @@ const SideNavigation = memo(function SideNavigation({
 								data-tooltip-content="Documentation"
 								className={`flex w-full items-center justify-center rounded-md p-2.5 transition-colors duration-200 ${
 									location.pathname.startsWith('/documentation')
-										? 'bg-blue-50 text-blue-700 dark:bg-blue-600/20 dark:text-blue-400'
-										: 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-900 dark:hover:text-neutral-100'
+										? 'bg-brand-soft text-brand'
+										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
 								}`}
 						>
 							<div className="w-6 h-6 flex items-center justify-center">
@@ -797,8 +797,8 @@ const SideNavigation = memo(function SideNavigation({
 								data-tooltip-content="Decisions"
 								className={`flex w-full items-center justify-center rounded-md p-2.5 transition-colors duration-200 ${
 									location.pathname.startsWith('/decisions')
-										? 'bg-blue-50 text-blue-700 dark:bg-blue-600/20 dark:text-blue-400'
-										: 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-900 dark:hover:text-neutral-100'
+										? 'bg-brand-soft text-brand'
+										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
 								}`}
 						>
 							<div className="w-6 h-6 flex items-center justify-center">
@@ -810,22 +810,22 @@ const SideNavigation = memo(function SideNavigation({
 			</nav>
 			
 			{/* Settings Button - Bottom Left */}
-			<div className={`border-t border-neutral-200 dark:border-neutral-800 ${isCollapsed ? 'px-2 py-2' : 'px-3 py-3'}`}>
+			<div className={`border-t border-border ${isCollapsed ? 'px-2 py-2' : 'px-3 py-3'}`}>
 				{!isCollapsed ? (
 					<NavLink
 						to="/settings"
 						className={({ isActive }) =>
 							`flex items-center rounded-lg px-2.5 py-1.5 transition-colors duration-200 ${
 								isActive
-									? 'bg-blue-50 text-blue-600 font-medium dark:bg-blue-600/20 dark:text-blue-400'
-									: 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-900 dark:hover:text-neutral-100'
+									? 'bg-brand-soft text-brand font-medium'
+									: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
 							}`
 						}
 					>
 						<Icons.DocumentSettings />
 						<span className="ml-2.5 text-sm font-medium">Settings</span>
 						{version && (
-							<span className="ml-auto text-xs text-neutral-500 dark:text-neutral-400">Backlog.md - v{version}</span>
+							<span className="ml-auto text-xs text-foreground-subtle">Backlog.md - v{version}</span>
 						)}
 					</NavLink>
 				) : (
@@ -836,8 +836,8 @@ const SideNavigation = memo(function SideNavigation({
 						className={({ isActive }) =>
 							`flex items-center justify-center rounded-md p-2.5 transition-colors duration-200 ${
 								isActive
-									? 'bg-stone-50 text-stone-700 dark:bg-stone-900/30 dark:text-stone-400'
-									: 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-900 dark:hover:text-neutral-100'
+									? 'bg-brand-soft text-brand'
+									: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
 							}`
 						}
 					>

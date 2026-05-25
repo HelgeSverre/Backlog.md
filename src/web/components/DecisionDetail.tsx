@@ -30,7 +30,7 @@ const MarkdownEditor = memo(function MarkdownEditor({
 	if (!isEditing) {
 		// Preview mode - just show the rendered markdown without editor UI
 			return (
-				<div className="prose prose-sm !max-w-none w-full p-6 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden" data-color-mode={theme}>
+				<div className="prose prose-sm !max-w-none w-full p-6 bg-surface rounded-lg border border-border overflow-hidden" data-color-mode={theme}>
 					<MermaidMarkdown source={value} />
 				</div>
 			);
@@ -39,7 +39,7 @@ const MarkdownEditor = memo(function MarkdownEditor({
 	// Edit mode - show full editor that fills the available space
 	return (
 		<div className="h-full w-full flex flex-col">
-			<div className="flex-1 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden bg-white dark:bg-gray-800">
+			<div className="flex-1 border border-border rounded-lg overflow-hidden bg-surface">
 				<MDEditor
 					value={value}
 					onChange={onChange}
@@ -215,23 +215,23 @@ export default function DecisionDetail({ decisions, onRefreshData }: DecisionDet
 
 	const getStatusColor = (status: string) => {
 		const colors = {
-			'proposed': 'bg-yellow-50 text-yellow-700 border-yellow-200',
-			'accepted': 'bg-green-50 text-green-700 border-green-200',
-			'rejected': 'bg-red-50 text-red-700 border-red-200',
-			'superseded': 'bg-gray-50 text-gray-700 border-gray-200',
+			'proposed': 'bg-warning-soft text-warning border-warning-soft',
+			'accepted': 'bg-success-soft text-success border-success-soft',
+			'rejected': 'bg-danger-soft text-danger border-danger-soft',
+			'superseded': 'bg-surface-muted text-foreground-muted border-border',
 		} as const;
-		return colors[status.toLowerCase() as keyof typeof colors] || 'bg-gray-50 text-gray-700 border-gray-200';
+		return colors[status.toLowerCase() as keyof typeof colors] || 'bg-surface-muted text-foreground-muted border-border';
 	};
 
 	if (!id) {
 		return (
 			<div className="flex-1 flex items-center justify-center p-8">
 				<div className="text-center">
-					<svg className="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<svg className="mx-auto h-12 w-12 text-foreground-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 						<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
 					</svg>
-					<h3 className="mt-2 text-sm font-medium text-gray-900">No decision selected</h3>
-					<p className="mt-1 text-sm text-gray-500">Select a decision from the sidebar to view its content.</p>
+					<h3 className="mt-2 text-sm font-medium text-foreground">No decision selected</h3>
+					<p className="mt-1 text-sm text-foreground-subtle">Select a decision from the sidebar to view its content.</p>
 				</div>
 			</div>
 		);
@@ -240,16 +240,16 @@ export default function DecisionDetail({ decisions, onRefreshData }: DecisionDet
 	if (isLoading) {
 		return (
 			<div className="flex-1 flex items-center justify-center">
-				<div className="text-gray-500">Loading...</div>
+				<div className="text-foreground-subtle">Loading...</div>
 			</div>
 		);
 	}
 
 	return (
 		<ErrorBoundary>
-			<div className="h-full bg-white dark:bg-gray-900 flex flex-col transition-colors duration-200">
+			<div className="h-full bg-surface flex flex-col transition-colors duration-200">
 			{/* Header Section - Confluence/Linear Style */}
-			<div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 transition-colors duration-200">
+			<div className="bg-surface border-b border-border transition-colors duration-200">
 				<div className="max-w-4xl mx-auto px-8 py-6">
 					<div className="flex items-start justify-between mb-6">
 						<div className="flex-1">
@@ -258,15 +258,15 @@ export default function DecisionDetail({ decisions, onRefreshData }: DecisionDet
 									type="text"
 									value={decisionTitle}
 									onChange={(e) => setDecisionTitle(e.target.value)}
-									className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2 w-full bg-transparent border border-gray-300 dark:border-gray-600 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent transition-colors duration-200"
+									className="text-3xl font-bold text-foreground mb-2 w-full bg-transparent border border-border-strong rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-focus focus:border-transparent transition-colors duration-200"
 									placeholder="Decision title"
 								/>
 							) : (
-								<h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2 transition-colors duration-200">
+								<h1 className="text-3xl font-bold text-foreground mb-2 transition-colors duration-200">
 									{decisionTitle || decision?.title || (title ? decodeURIComponent(title) : `Decision ${id}`)}
 								</h1>
 							)}
-							<div className="flex items-center space-x-6 text-sm text-gray-500 dark:text-gray-400 transition-colors duration-200">
+							<div className="flex items-center space-x-6 text-sm text-foreground-subtle transition-colors duration-200">
 								<div className="flex items-center space-x-2">
 									<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 										<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a.997.997 0 01-1.414 0l-7-7A1.997 1.997 0 013 12V7a4 4 0 014-4z" />
@@ -306,7 +306,7 @@ export default function DecisionDetail({ decisions, onRefreshData }: DecisionDet
 								{false ? (
 									<button
 										onClick={handleEdit}
-										className="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-colors duration-200"
+										className="inline-flex items-center px-4 py-2 border border-border-strong rounded-lg text-sm font-medium text-foreground-muted bg-surface hover:bg-surface-muted focus:outline-none focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:ring-offset-canvas transition-colors duration-200"
 									>
 										<svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 											<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -318,17 +318,17 @@ export default function DecisionDetail({ decisions, onRefreshData }: DecisionDet
 								<div className="flex items-center space-x-2">
 										<button
 											onClick={handleCancelEdit}
-											className="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 dark:focus:ring-gray-400 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-colors duration-200"
+											className="inline-flex items-center px-4 py-2 border border-border-strong rounded-lg text-sm font-medium text-foreground-muted bg-surface hover:bg-surface-muted focus:outline-none focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:ring-offset-canvas transition-colors duration-200"
 										>
 											Cancel
 										</button>
 									<button
 										onClick={handleSave}
 										disabled={!hasChanges || isSaving}
-											className={`inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-colors duration-200 ${
+											className={`inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-canvas transition-colors duration-200 ${
 												hasChanges && !isSaving
-													? 'bg-blue-600 dark:bg-blue-600 text-white hover:bg-blue-700 dark:hover:bg-blue-700 focus:ring-blue-500 dark:focus:ring-blue-400'
-													: 'bg-gray-300 dark:bg-gray-700 text-gray-500 dark:text-gray-400'
+													? 'bg-brand text-foreground-inverse hover:bg-brand-emphasis focus:ring-focus'
+													: 'bg-surface-muted-strong text-foreground-subtle'
 											}`}
 										>
 											<svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -344,7 +344,7 @@ export default function DecisionDetail({ decisions, onRefreshData }: DecisionDet
 			</div>
 
 			{/* Content Section */}
-			<div className="flex-1 bg-gray-50 dark:bg-gray-800 transition-colors duration-200 flex flex-col">
+			<div className="flex-1 bg-surface-muted transition-colors duration-200 flex flex-col">
 				<div className="flex-1 p-8 flex flex-col min-h-0">
 					<MarkdownEditor
 						value={content}

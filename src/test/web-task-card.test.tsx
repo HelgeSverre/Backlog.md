@@ -21,7 +21,7 @@ describe("Web task card priority marker", () => {
 		);
 
 		expect(html).toContain('data-slot="task-priority-indicator"');
-		expect(html).toContain("bg-red-500");
+		expect(html).toContain("bg-priority-high");
 		expect(html).not.toContain("border-l-4");
 	});
 });

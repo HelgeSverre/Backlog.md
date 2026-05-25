@@ -69,20 +69,20 @@ const DraftsList: React.FC<DraftsListProps> = ({onEditTask, onNewDraft}) => {
     const getPriorityColor = (priority?: string) => {
         switch (priority?.toLowerCase()) {
             case 'high':
-                return 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-200';
+                return 'bg-priority-high-soft text-priority-high';
             case 'medium':
-                return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-200';
+                return 'bg-priority-medium-soft text-priority-medium';
             case 'low':
-                return 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-200';
+                return 'bg-priority-low-soft text-priority-low';
             default:
-                return 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200';
+                return 'bg-surface-muted text-foreground-muted';
         }
     };
 
     if (loading) {
         return (
             <div className="flex-1 flex items-center justify-center">
-                <div className="text-gray-500 dark:text-gray-400">Loading drafts...</div>
+                <div className="text-foreground-subtle">Loading drafts...</div>
             </div>
         );
     }
@@ -90,10 +90,10 @@ const DraftsList: React.FC<DraftsListProps> = ({onEditTask, onNewDraft}) => {
     if (error) {
         return (
             <div className="flex-1 flex items-center justify-center">
-                <div className="text-red-600 dark:text-red-400">Error: {error}</div>
+                <div className="text-danger">Error: {error}</div>
                 <button
                     onClick={loadDrafts}
-                    className="ml-4 inline-flex items-center px-4 py-2 bg-blue-500 text-white text-sm font-medium rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-400 transition-colors"
+                    className="ml-4 inline-flex items-center rounded-md bg-brand px-4 py-2 text-sm font-medium text-foreground-inverse transition-colors hover:bg-brand-emphasis focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-focus"
                 >
                     Retry
                 </button>
@@ -104,13 +104,13 @@ const DraftsList: React.FC<DraftsListProps> = ({onEditTask, onNewDraft}) => {
     return (
         <div className="w-full px-4 py-8 transition-colors duration-200">
             <div className="flex items-center justify-between mb-6">
-                <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Draft Tasks</h1>
+                <h1 className="text-2xl font-bold text-foreground">Draft Tasks</h1>
                 <div className="flex items-center space-x-4">
-                    <div className="text-sm text-gray-600 dark:text-gray-300">
+                    <div className="text-sm text-foreground-muted">
                         {drafts.length} draft{drafts.length !== 1 ? 's' : ''}
                     </div>
                     <button
-                        className="inline-flex items-center px-4 py-2 bg-blue-500 text-white text-sm font-medium rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-400 dark:focus:ring-offset-gray-900 transition-colors duration-200"
+                        className="inline-flex items-center rounded-md bg-brand px-4 py-2 text-sm font-medium text-foreground-inverse transition-colors duration-200 hover:bg-brand-emphasis focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-focus focus:ring-offset-canvas"
                         onClick={onNewDraft}
                     >
                         + New Draft
@@ -120,13 +120,13 @@ const DraftsList: React.FC<DraftsListProps> = ({onEditTask, onNewDraft}) => {
 
             {drafts.length === 0 ? (
                 <div className="text-center py-12">
-                    <svg className="mx-auto h-12 w-12 text-gray-400 dark:text-gray-500" fill="none"
+                    <svg className="mx-auto h-12 w-12 text-foreground-subtle" fill="none"
                          stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
                               d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                     </svg>
-                    <h3 className="mt-2 text-sm font-medium text-gray-900 dark:text-white">No drafts</h3>
-                    <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Draft tasks will appear here before
+                    <h3 className="mt-2 text-sm font-medium text-foreground">No drafts</h3>
+                    <p className="mt-1 text-sm text-foreground-subtle">Draft tasks will appear here before
                         they're promoted to the main backlog.</p>
                 </div>
             ) : (
@@ -134,12 +134,12 @@ const DraftsList: React.FC<DraftsListProps> = ({onEditTask, onNewDraft}) => {
                     {drafts.map((draft) => (
                         <div
                             key={draft.id}
-                            className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg p-4 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200"
+                            className="bg-surface border border-border rounded-lg p-4 hover:bg-surface-muted transition-colors duration-200"
                         >
                             <div className="flex items-start justify-between">
                                 <div className="flex-1 cursor-pointer" onClick={() => onEditTask(draft)}>
                                     <div className="flex items-center space-x-3 mb-2">
-                                        <h3 className="text-lg font-medium text-gray-900 dark:text-white">{draft.title}</h3>
+                                        <h3 className="text-lg font-medium text-foreground">{draft.title}</h3>
                                         {draft.priority && (
                                             <span
                                                 className={`px-2 py-1 inb text-xs font-medium rounded-circle ${getPriorityColor(draft.priority)}`}>
@@ -148,7 +148,7 @@ const DraftsList: React.FC<DraftsListProps> = ({onEditTask, onNewDraft}) => {
                                         )}
                                     </div>
                                     <div
-                                        className="flex items-center space-x-4 text-sm text-gray-500 dark:text-gray-400 mb-2">
+                                        className="flex items-center space-x-4 text-sm text-foreground-subtle mb-2">
                                         <span>{draft.id}</span>
                                         <span>Created: {new Date(draft.createdDate).toLocaleDateString()}</span>
                                         {draft.updatedDate && (
@@ -158,11 +158,11 @@ const DraftsList: React.FC<DraftsListProps> = ({onEditTask, onNewDraft}) => {
                                     {draft.assignee && draft.assignee.length > 0 && (
                                         <div className="flex items-center space-x-2 mb-2">
                                             <span
-                                                className="text-sm text-gray-500 dark:text-gray-400">Assigned to:</span>
+                                                className="text-sm text-foreground-subtle">Assigned to:</span>
                                             <div className="flex flex-wrap gap-1">
                                                 {draft.assignee.map((person) => (
                                                     <span key={person}
-                                                          className="px-2 py-1 text-xs bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200 rounded-circle">
+                                                          className="px-2 py-1 text-xs bg-brand-soft text-brand rounded-circle">
                               {person}
                             </span>
                                                 ))}
@@ -173,7 +173,7 @@ const DraftsList: React.FC<DraftsListProps> = ({onEditTask, onNewDraft}) => {
                                         <div className="flex flex-wrap gap-1">
                                             {draft.labels.map((label) => (
                                                 <span key={label}
-                                                      className="px-2 py-1 text-xs bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200 rounded-circle">
+                                                      className="px-2 py-1 text-xs bg-surface-muted text-foreground-muted rounded-circle">
                             {label}
                           </span>
                                             ))}
@@ -186,7 +186,7 @@ const DraftsList: React.FC<DraftsListProps> = ({onEditTask, onNewDraft}) => {
                                             e.stopPropagation();
                                             handlePromoteDraft(draft.id);
                                         }}
-                                        className="inline-flex items-center px-3 py-1.5 bg-green-500 text-white text-sm font-medium rounded-md hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-400 dark:focus:ring-offset-gray-800 transition-colors duration-200"
+                                        className="inline-flex items-center rounded-md bg-success px-3 py-1.5 text-sm font-medium text-foreground-inverse transition-colors duration-200 hover:bg-success-emphasis focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-success focus:ring-offset-canvas"
                                     >
                                         Promote to Task
                                     </button>

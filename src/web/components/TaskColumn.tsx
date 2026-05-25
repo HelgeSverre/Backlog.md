@@ -38,15 +38,15 @@ const TaskColumn: React.FC<TaskColumnProps> = ({
   const getStatusBadgeClass = (status: string) => {
     const statusLower = status.toLowerCase();
     if (statusLower.includes('done') || statusLower.includes('complete')) {
-      return 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 transition-colors duration-200';
+      return 'bg-status-done-soft text-status-done transition-colors duration-200';
     }
     if (statusLower.includes('progress') || statusLower.includes('doing')) {
-      return 'bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 transition-colors duration-200';
+      return 'bg-status-in-progress-soft text-status-in-progress transition-colors duration-200';
     }
     if (statusLower.includes('blocked') || statusLower.includes('stuck')) {
-      return 'bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 transition-colors duration-200';
+      return 'bg-danger-soft text-danger transition-colors duration-200';
     }
-      return 'bg-neutral-100 dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200 transition-colors duration-200';
+      return 'bg-status-todo-soft text-status-todo transition-colors duration-200';
   };
 
   const handleDrop = (e: React.DragEvent) => {
@@ -131,10 +131,10 @@ const TaskColumn: React.FC<TaskColumnProps> = ({
         isEmpty ? 'min-h-20' : 'min-h-80'
       } ${
         isDragOver && (dragSourceStatus !== title || (dragSourceLane ?? null) !== (laneId ?? null))
-          ? 'bg-green-50 dark:bg-green-900/20 border border-green-300 dark:border-green-600 border-dashed'
+          ? 'border border-dashed border-success bg-success-soft'
           : isEmpty
-            ? 'border border-neutral-200/70 bg-neutral-50/80 dark:border-neutral-800/70 dark:bg-neutral-900/40'
-            : 'border border-neutral-200 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-900'
+            ? 'border border-border bg-canvas/80'
+            : 'border border-border bg-surface shadow-sm'
       }`}
       onDrop={handleDrop}
       onDragOver={handleDragOverColumn}
@@ -143,7 +143,7 @@ const TaskColumn: React.FC<TaskColumnProps> = ({
     >
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h3 className="text-sm font-semibold text-neutral-900 transition-colors duration-200 dark:text-neutral-100">{title}</h3>
+          <h3 className="text-sm font-semibold text-foreground transition-colors duration-200">{title}</h3>
           <span className={`rounded-circle px-2 py-0.5 text-[11px] font-medium ${getStatusBadgeClass(title)}`}>
             {tasks.length}
           </span>
@@ -173,7 +173,7 @@ const TaskColumn: React.FC<TaskColumnProps> = ({
           >
             {/* Drop indicator for before this task */}
             {dropPosition?.index === index && dropPosition.position === 'before' && (
-              <div className="h-1 bg-blue-500 rounded-full mb-2 animate-pulse" />
+              <div className="mb-2 h-1 rounded-full bg-brand animate-pulse" />
             )}
             
             <TaskCard
@@ -195,22 +195,22 @@ const TaskColumn: React.FC<TaskColumnProps> = ({
             
             {/* Drop indicator for after this task */}
             {dropPosition?.index === index && dropPosition.position === 'after' && (
-              <div className="h-1 bg-blue-500 rounded-full mt-2 animate-pulse" />
+              <div className="mt-2 h-1 rounded-full bg-brand animate-pulse" />
             )}
           </div>
         ))}
         
         {/* Drop zone indicator - only show in different columns */}
         {isDragOver && dragSourceStatus !== title && (
-          <div className="rounded-md border-2 border-dashed border-green-400 bg-green-50 p-3 text-center transition-colors duration-200 dark:border-green-500 dark:bg-green-900/20">
-            <div className="text-green-600 dark:text-green-400 text-sm font-medium transition-colors duration-200">
+          <div className="rounded-md border-2 border-dashed border-success bg-success-soft p-3 text-center transition-colors duration-200">
+            <div className="text-success text-sm font-medium transition-colors duration-200">
               Drop task here to change status
             </div>
           </div>
         )}
         
         {isEmpty && !isDragOver && (
-          <div className="py-2 text-center text-xs text-neutral-400 transition-colors duration-200 dark:text-neutral-500">
+          <div className="py-2 text-center text-xs text-foreground-subtle transition-colors duration-200">
             {dragSourceStatus && dragSourceStatus !== title
               ? `Drop to move`
               : `Empty`}
@@ -219,10 +219,10 @@ const TaskColumn: React.FC<TaskColumnProps> = ({
 
         {/* Cleanup button for Done column */}
         {onCleanup && title.toLowerCase() === 'done' && tasks.length > 0 && (
-          <div className="mt-3 border-t border-neutral-200 pt-3 dark:border-neutral-800">
+          <div className="mt-3 border-t border-border pt-3">
 	            <button
 	              onClick={onCleanup}
-	              className="flex w-full items-center justify-center gap-2 rounded-md px-3 py-1.5 text-sm text-neutral-600 transition-colors duration-200 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
+	              className="flex w-full items-center justify-center gap-2 rounded-md px-3 py-1.5 text-sm text-foreground-muted transition-colors duration-200 hover:bg-surface-muted hover:text-foreground"
 	              title="Clean up old completed tasks"
 	            >
 	              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

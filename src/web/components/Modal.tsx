@@ -37,11 +37,11 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, maxWidt
 
 	return (
 		<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 dark:bg-black/75 sm:p-4">
-			<div className={`w-full max-h-[96vh] overflow-y-auto rounded-xl border border-neutral-200 bg-white shadow-2xl transition-colors duration-200 dark:border-neutral-800 dark:bg-neutral-950 ${maxWidthClass}`} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="modal-title">
-				<div data-slot="modal-header" data-density="compact" className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-neutral-200 bg-white/95 px-4 py-2.5 backdrop-blur supports-[backdrop-filter]:bg-white/80 dark:border-neutral-800 dark:bg-neutral-950/95 supports-[backdrop-filter]:dark:bg-neutral-950/80 sm:px-5">
+			<div className={`w-full max-h-[96vh] overflow-y-auto rounded-xl border border-border bg-surface shadow-2xl transition-colors duration-200 ${maxWidthClass}`} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="modal-title">
+				<div data-slot="modal-header" data-density="compact" className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-border bg-surface/95 px-4 py-2.5 backdrop-blur supports-[backdrop-filter]:bg-surface/80 sm:px-5">
 					<div id="modal-title" className="min-w-0 flex-1">
 						{typeof title === "string" ? (
-							<h2 className="truncate text-sm font-semibold text-neutral-900 dark:text-neutral-100 sm:text-[15px]">
+							<h2 className="truncate text-sm font-semibold text-foreground sm:text-[15px]">
 								{title}
 							</h2>
 						) : (
@@ -52,7 +52,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, maxWidt
 						{actions}
 							<button
 								onClick={onClose}
-								className="flex h-7 w-7 items-center justify-center rounded-md p-0 text-xl leading-none text-neutral-400 transition-colors duration-200 hover:bg-neutral-100 hover:text-neutral-600 dark:text-neutral-500 dark:hover:bg-neutral-900 dark:hover:text-neutral-200"
+								className="flex h-7 w-7 items-center justify-center rounded-md p-0 text-xl leading-none text-foreground-subtle transition-colors duration-200 hover:bg-surface-muted hover:text-foreground-muted"
 								aria-label="Close modal"
 							>
 								×

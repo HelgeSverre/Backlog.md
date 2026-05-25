@@ -362,7 +362,7 @@ const Board: React.FC<BoardProps> = ({
   if (isLoading && statuses.length === 0) {
     return (
       <div className="flex items-center justify-center py-8">
-        <div className="text-lg text-neutral-600 dark:text-neutral-300 transition-colors duration-200">Loading tasks...</div>
+        <div className="text-lg text-foreground-muted transition-colors duration-200">Loading tasks...</div>
       </div>
     );
   }
@@ -375,21 +375,21 @@ const Board: React.FC<BoardProps> = ({
   return (
     <div className="w-full">
       {updateError && (
-        <div className="mb-4 rounded-lg bg-red-100 px-4 py-3 text-sm text-red-700 dark:bg-red-900/40 dark:text-red-200 transition-colors duration-200">
+        <div className="mb-4 rounded-lg bg-danger-soft px-4 py-3 text-sm text-danger transition-colors duration-200">
           {updateError}
         </div>
       )}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100 transition-colors duration-200">Kanban Board</h2>
-          <div className="inline-flex rounded-lg border border-neutral-200 bg-neutral-100/80 p-1 dark:border-neutral-800 dark:bg-neutral-900/70 transition-colors duration-200">
+          <h2 className="text-xl font-semibold text-foreground transition-colors duration-200">Kanban Board</h2>
+          <div className="inline-flex rounded-lg border border-border bg-surface-muted/80 p-1 transition-colors duration-200">
             <button
               type="button"
               onClick={() => onLaneChange('none')}
               className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-all duration-200 ${
                 laneMode === 'none'
-                  ? 'bg-white text-neutral-900 shadow-sm dark:bg-neutral-800 dark:text-neutral-100'
-                  : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
+                  ? 'bg-surface text-foreground shadow-sm'
+                  : 'text-foreground-muted hover:text-foreground'
               }`}
             >
               All Tasks
@@ -401,10 +401,10 @@ const Board: React.FC<BoardProps> = ({
               title={!hasTasksWithMilestones ? 'No tasks have milestones. Assign milestones to tasks first.' : 'Group tasks by milestone'}
               className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-all duration-200 ${
                 !hasTasksWithMilestones
-                  ? 'cursor-not-allowed text-neutral-400 opacity-50 dark:text-neutral-600'
+                  ? 'cursor-not-allowed text-foreground-subtle opacity-50'
                   : laneMode === 'milestone'
-                    ? 'bg-white text-neutral-900 shadow-sm dark:bg-neutral-800 dark:text-neutral-100'
-                    : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
+                    ? 'bg-surface text-foreground shadow-sm'
+                    : 'text-foreground-muted hover:text-foreground'
               }`}
             >
               Milestone
@@ -412,7 +412,7 @@ const Board: React.FC<BoardProps> = ({
           </div>
         </div>
 	        <button
-	          className="inline-flex items-center rounded-lg bg-blue-500 px-3.5 py-2 text-sm font-medium text-white transition-colors duration-200 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-500 dark:focus:ring-offset-neutral-950"
+	          className="inline-flex items-center rounded-lg bg-brand px-3.5 py-2 text-sm font-medium text-foreground-inverse transition-colors duration-200 hover:bg-brand-emphasis focus:outline-none focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:ring-offset-canvas"
 	          onClick={onNewTask}
 	        >
 	          + New Task
@@ -427,40 +427,40 @@ const Board: React.FC<BoardProps> = ({
             const isCollapsed = isLaneCollapsed(lane.key, lane.milestone);
 
             return (
-              <div key={lane.key} className="overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50/70 dark:border-neutral-800 dark:bg-neutral-950/50">
+              <div key={lane.key} className="overflow-hidden rounded-xl border border-border bg-canvas/70">
                 {/* Lane header inside the box */}
                 {shouldShowLaneHeaders && (
                   <button
                     type="button"
                     onClick={() => toggleLaneCollapse(lane.key)}
-                    className={`group flex w-full items-center justify-between gap-4 bg-neutral-100/90 px-3.5 py-2.5 transition-colors duration-200 hover:bg-neutral-100 dark:bg-neutral-900/80 dark:hover:bg-neutral-900 ${!isCollapsed ? 'border-b border-neutral-200 dark:border-neutral-800' : ''}`}
+                    className={`group flex w-full items-center justify-between gap-4 bg-surface-muted/90 px-3.5 py-2.5 transition-colors duration-200 hover:bg-surface-muted/80 ${!isCollapsed ? 'border-b border-border' : ''}`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <svg
-                        className={`h-4 w-4 text-neutral-500 transition-transform duration-200 dark:text-neutral-400 ${isCollapsed ? '' : 'rotate-90'}`}
+                        className={`h-4 w-4 text-foreground-subtle transition-transform duration-200 ${isCollapsed ? '' : 'rotate-90'}`}
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
                       >
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                       </svg>
-                      <h3 className="truncate text-sm font-semibold text-neutral-900 transition-colors duration-200 dark:text-neutral-100 sm:text-base">
+                      <h3 className="truncate text-sm font-semibold text-foreground transition-colors duration-200 sm:text-base">
                         {getLaneLabel(lane)}
                       </h3>
-                      <span className="shrink-0 rounded-full bg-neutral-200 px-2 py-0.5 text-[11px] font-medium text-neutral-700 transition-colors duration-200 dark:bg-neutral-800 dark:text-neutral-300">
+                      <span className="shrink-0 rounded-full bg-surface-muted px-2 py-0.5 text-[11px] font-medium text-foreground-muted transition-colors duration-200">
                         {taskCount}
                       </span>
                     </div>
 
                     {/* Mini progress bar */}
                     <div className="flex items-center gap-2 shrink-0">
-                      <div className="h-1.5 w-20 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
+                      <div className="h-1.5 w-20 overflow-hidden rounded-full bg-surface-muted">
                         <div
-                          className="h-full bg-emerald-500 transition-all duration-300"
+                          className="h-full bg-success transition-all duration-300"
                           style={{ width: `${progress}%` }}
                         />
                       </div>
-                      <span className="w-8 text-right text-xs font-medium text-neutral-500 dark:text-neutral-400">
+                      <span className="w-8 text-right text-xs font-medium text-foreground-subtle">
                         {progress}%
                       </span>
                     </div>

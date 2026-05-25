@@ -26,7 +26,7 @@ export default function Layout({
 	onRefreshData 
 }: LayoutProps) {
 	return (
-		<div className="h-screen bg-neutral-50 dark:bg-neutral-950 flex overflow-hidden transition-colors duration-200">
+		<div className="min-h-[100dvh] bg-canvas flex overflow-hidden transition-colors duration-200">
 			<HealthIndicator />
 			<SideNavigation 
 				tasks={tasks}

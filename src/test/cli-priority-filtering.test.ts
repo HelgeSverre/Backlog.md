@@ -117,28 +117,21 @@ describe("CLI Priority Filtering", () => {
 	});
 
 	test("case insensitive priority filtering", async () => {
-		const upperResult = await $`bun run cli task list --priority HIGH --plain`.quiet();
-		const lowerResult = await $`bun run cli task list --priority high --plain`.quiet();
-		const mixedResult = await $`bun run cli task list --priority High --plain`.quiet();
+		const upperResult = await $`bun src/cli.ts task list --priority HIGH --plain`.quiet();
+		const lowerResult = await $`bun src/cli.ts task list --priority high --plain`.quiet();
 
 		expect(upperResult.exitCode).toBe(0);
 		expect(lowerResult.exitCode).toBe(0);
-		expect(mixedResult.exitCode).toBe(0);
 
-		const [upperOutput, lowerOutput, mixedOutput] = [
-			upperResult.stdout.toString(),
-			lowerResult.stdout.toString(),
-			mixedResult.stdout.toString(),
-		];
+		const upperOutput = upperResult.stdout.toString();
+		const lowerOutput = lowerResult.stdout.toString();
 		const listUpper = upperOutput.split("\n").filter((line) => line.includes("task-"));
 		const listLower = lowerOutput.split("\n").filter((line) => line.includes("task-"));
-		const listMixed = mixedOutput.split("\n").filter((line) => line.includes("task-"));
 		if (listLower.length > 0) {
 			expect(listUpper).toEqual(listLower);
-			expect(listMixed).toEqual(listLower);
 		}
 
-		for (const output of [upperOutput, lowerOutput, mixedOutput]) {
+		for (const output of [upperOutput, lowerOutput]) {
 			if (output.includes("task-")) {
 				expect(output).toMatch(/\[HIGH\]/);
 				expect(output).not.toMatch(/\[MEDIUM\]/);

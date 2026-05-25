@@ -25,7 +25,7 @@ const MarkdownEditor = memo(function MarkdownEditor({
         // Preview mode - just show the rendered markdown without editor UI
         return (
             <div
-                className="prose prose-sm !max-w-none w-full  bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden"
+                className="prose prose-sm !max-w-none w-full  bg-surface rounded-lg border border-border overflow-hidden"
                 data-color-mode={theme}>
                 <MermaidMarkdown source={value} />
             </div>
@@ -35,7 +35,7 @@ const MarkdownEditor = memo(function MarkdownEditor({
     // Edit mode - show full editor that fills the available space
     return (
         <div className="h-full w-full flex flex-col">
-            <div className="flex-1 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden bg-white dark:bg-gray-800">
+            <div className="flex-1 border border-border rounded-lg overflow-hidden bg-surface">
                 <MDEditor
                     value={value}
                     onChange={onChange}
@@ -240,13 +240,13 @@ export default function DocumentationDetail({docs, onRefreshData}: Documentation
         return (
             <div className="flex-1 flex items-center justify-center p-8">
                 <div className="text-center">
-                    <svg className="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor"
+                    <svg className="mx-auto h-12 w-12 text-foreground-subtle" fill="none" stroke="currentColor"
                          viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
                               d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                     </svg>
-                    <h3 className="mt-2 text-sm font-medium text-gray-900">No document selected</h3>
-                    <p className="mt-1 text-sm text-gray-500">Select a document from the sidebar to view its
+                    <h3 className="mt-2 text-sm font-medium text-foreground">No document selected</h3>
+                    <p className="mt-1 text-sm text-foreground-subtle">Select a document from the sidebar to view its
                         content.</p>
                 </div>
             </div>
@@ -256,16 +256,16 @@ export default function DocumentationDetail({docs, onRefreshData}: Documentation
     if (isLoading) {
         return (
             <div className="flex-1 flex items-center justify-center">
-                <div className="text-gray-500">Loading...</div>
+                <div className="text-foreground-subtle">Loading...</div>
             </div>
         );
     }
 
     return (
         <ErrorBoundary>
-            <div className="h-full bg-white dark:bg-gray-900 flex flex-col transition-colors duration-200">
+            <div className="h-full bg-surface flex flex-col transition-colors duration-200">
                 {/* Header Section - Confluence/Linear Style */}
-                <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 transition-colors duration-200">
+                <div className="bg-surface border-b border-border transition-colors duration-200">
                     <div className="max-w-4xl mx-auto px-8 py-6">
                         <div className="flex items-start justify-between mb-6">
                             <div className="flex-1">
@@ -274,15 +274,15 @@ export default function DocumentationDetail({docs, onRefreshData}: Documentation
                                         type="text"
                                         value={docTitle}
                                         onChange={(e) => setDocTitle(e.target.value)}
-                                        className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2 w-full bg-transparent border border-gray-300 dark:border-gray-600 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent transition-colors duration-200"
+                                        className="text-3xl font-bold text-foreground mb-2 w-full bg-transparent border border-border-strong rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-focus focus:border-transparent transition-colors duration-200"
                                         placeholder="Document title"
                                     />
                                 ) : (
-                                    <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2 transition-colors duration-200">
+                                    <h1 className="text-3xl font-bold text-foreground mb-2 transition-colors duration-200">
                                         {docTitle || document?.title || (title ? decodeURIComponent(title) : `Document ${id}`)}
                                     </h1>
                                 )}
-                                <div className="flex items-center space-x-6 text-sm text-gray-500 dark:text-gray-400 transition-colors duration-200">
+                                <div className="flex items-center space-x-6 text-sm text-foreground-subtle transition-colors duration-200">
                                     <div className="flex items-center space-x-2">
                                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
@@ -313,7 +313,7 @@ export default function DocumentationDetail({docs, onRefreshData}: Documentation
                                 {!isEditing ? (
                                     <button
                                         onClick={handleEdit}
-                                        className="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-colors duration-200"
+                                        className="inline-flex items-center px-4 py-2 border border-border-strong rounded-lg text-sm font-medium text-foreground-muted bg-surface hover:bg-surface-muted focus:outline-none focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:ring-offset-canvas transition-colors duration-200"
                                     >
                                         <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor"
                                              viewBox="0 0 24 24">
@@ -326,17 +326,17 @@ export default function DocumentationDetail({docs, onRefreshData}: Documentation
                                     <div className="flex items-center space-x-2">
 	                                        <button
 	                                            onClick={handleCancelEdit}
-	                                            className="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 dark:focus:ring-gray-400 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-colors duration-200"
+	                                            className="inline-flex items-center px-4 py-2 border border-border-strong rounded-lg text-sm font-medium text-foreground-muted bg-surface hover:bg-surface-muted focus:outline-none focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:ring-offset-canvas transition-colors duration-200"
 	                                        >
 	                                            Cancel
 	                                        </button>
                                         <button
                                             onClick={handleSave}
                                             disabled={!hasChanges || isSaving}
-	                                            className={`inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-colors duration-200 ${
+	                                            className={`inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-canvas transition-colors duration-200 ${
 	                                                hasChanges && !isSaving
-	                                                    ? 'bg-blue-600 dark:bg-blue-600 text-white hover:bg-blue-700 dark:hover:bg-blue-700 focus:ring-blue-500 dark:focus:ring-blue-400'
-	                                                    : 'bg-gray-300 dark:bg-gray-700 text-gray-500 dark:text-gray-400'
+	                                                    ? 'bg-brand text-foreground-inverse hover:bg-brand-emphasis focus:ring-focus'
+	                                                    : 'bg-surface-muted-strong text-foreground-subtle'
 	                                            }`}
 	                                        >
                                             <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor"
@@ -354,7 +354,7 @@ export default function DocumentationDetail({docs, onRefreshData}: Documentation
                 </div>
 
                 {/* Content Section */}
-                <div className="flex-1 bg-gray-50 dark:bg-gray-800 transition-colors duration-200 flex flex-col">
+                <div className="flex-1 bg-surface-muted transition-colors duration-200 flex flex-col">
                     <div className="flex-1 p-8 flex flex-col min-h-0">
                         <MarkdownEditor
                             value={content}
@@ -366,16 +366,16 @@ export default function DocumentationDetail({docs, onRefreshData}: Documentation
 
                 {/* Save Error Alert */}
                 {saveError && (
-                    <div className="border-t border-red-200 bg-red-50 px-8 py-3">
+                    <div className="border-t border-danger-soft bg-danger-soft px-8 py-3">
                         <div className="flex items-center space-x-3">
-                            <svg className="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg className="w-5 h-5 text-danger" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
                                       d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.464 0L4.35 16.5c-.77.833.192 2.5 1.732 2.5z"/>
                             </svg>
-                            <span className="text-sm text-red-700">Failed to save: {saveError.message}</span>
+                            <span className="text-sm text-danger">Failed to save: {saveError.message}</span>
                             <button
                                 onClick={() => setSaveError(null)}
-                                className="ml-auto text-red-700 hover:text-red-900"
+                                className="ml-auto text-danger hover:text-danger-emphasis"
                             >
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}

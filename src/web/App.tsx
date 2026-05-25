@@ -453,8 +453,8 @@ function App() {
   if (isInitialized === null) {
     return (
       <ThemeProvider>
-        <div className="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900">
-          <div className="text-lg text-gray-600 dark:text-gray-300">Loading...</div>
+        <div className="min-h-[100dvh] flex items-center justify-center bg-canvas">
+          <div className="text-lg text-foreground-muted">Loading...</div>
         </div>
       </ThemeProvider>
     );

@@ -99,7 +99,7 @@ const CleanupModal: React.FC<CleanupModalProps> = ({ isOpen, onClose, onSuccess 
 			<div className="space-y-6">
 				{/* Age Selector */}
 				<div>
-					<label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+					<label className="block text-sm font-medium text-foreground-muted mb-3">
 						Move tasks to completed folder if they are older than:
 					</label>
 					<div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -110,30 +110,30 @@ const CleanupModal: React.FC<CleanupModalProps> = ({ isOpen, onClose, onSuccess 
 									disabled={isLoadingPreview || isExecuting}
 									className={`px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200 ${
 										selectedAge === option.value
-											? 'bg-blue-500 dark:bg-blue-600 text-white'
-											: 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+											? 'bg-brand text-foreground-inverse'
+											: 'bg-surface-muted text-foreground-muted hover:bg-surface-muted-strong'
 									} disabled:opacity-50`}
 								>
 									{option.label}
 								</button>
 							))}
 						</div>
-						<p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+						<p className="mt-2 text-xs text-foreground-subtle">
 							Tasks will be moved to the backlog/completed/ folder and removed from the board
 						</p>
 					</div>
 
 				{/* Error Message */}
 				{error && (
-					<div className="rounded-md bg-red-100 dark:bg-red-900/40 p-3">
-						<p className="text-sm text-red-700 dark:text-red-200">{error}</p>
+					<div className="rounded-md bg-danger-soft p-3">
+						<p className="text-sm text-danger">{error}</p>
 					</div>
 				)}
 
 				{/* Loading Preview */}
 				{isLoadingPreview && (
 					<div className="text-center py-4">
-						<div className="text-gray-600 dark:text-gray-400">Loading preview...</div>
+						<div className="text-foreground-muted">Loading preview...</div>
 					</div>
 				)}
 
@@ -141,24 +141,24 @@ const CleanupModal: React.FC<CleanupModalProps> = ({ isOpen, onClose, onSuccess 
 				{!isLoadingPreview && selectedAge !== null && !showConfirmation && (
 					<div>
 						{previewCount === 0 ? (
-							<div className="text-center py-8 text-gray-500 dark:text-gray-400">
+							<div className="text-center py-8 text-foreground-subtle">
 								No tasks found that are older than {AGE_OPTIONS.find(o => o.value === selectedAge)?.label}.
 							</div>
 						) : (
 							<>
-								<h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+								<h3 className="text-sm font-medium text-foreground-muted mb-3">
 									Found {previewCount} task{previewCount !== 1 ? 's' : ''} to clean up:
 								</h3>
-								<div className="max-h-64 overflow-y-auto border border-gray-200 dark:border-gray-700 rounded-md">
-									<ul className="divide-y divide-gray-200 dark:divide-gray-700">
+								<div className="max-h-64 overflow-y-auto border border-border rounded-md">
+									<ul className="divide-y divide-border">
 										{previewTasks.slice(0, 10).map(task => (
-											<li key={task.id} className="px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors duration-200">
+											<li key={task.id} className="px-4 py-3 hover:bg-surface-muted transition-colors duration-200">
 												<div className="flex justify-between items-start">
 													<div className="flex-1 min-w-0">
-														<p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">
+														<p className="text-sm font-medium text-foreground truncate">
 															{task.title}
 														</p>
-														<p className="text-xs text-gray-500 dark:text-gray-400">
+														<p className="text-xs text-foreground-subtle">
 															{task.id} • {formatDate(task.updatedDate || task.createdDate)}
 														</p>
 													</div>
@@ -166,7 +166,7 @@ const CleanupModal: React.FC<CleanupModalProps> = ({ isOpen, onClose, onSuccess 
 											</li>
 										))}
 										{previewCount > 10 && (
-											<li className="px-4 py-3 text-sm text-gray-500 dark:text-gray-400 italic">
+											<li className="px-4 py-3 text-sm text-foreground-subtle italic">
 												... and {previewCount - 10} more
 											</li>
 										)}
@@ -179,11 +179,11 @@ const CleanupModal: React.FC<CleanupModalProps> = ({ isOpen, onClose, onSuccess 
 
 				{/* Confirmation Section */}
 				{showConfirmation && previewCount > 0 && (
-					<div className="rounded-md bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700 p-4">
-						<h3 className="text-sm font-medium text-amber-800 dark:text-amber-200 mb-2">
+					<div className="rounded-md border border-warning-soft bg-warning-soft p-4">
+						<h3 className="mb-2 text-sm font-medium text-warning">
 							Confirm Cleanup
 						</h3>
-							<p className="text-sm text-amber-700 dark:text-amber-300">
+							<p className="text-sm text-warning">
 								Are you sure you want to move {previewCount} task{previewCount !== 1 ? 's' : ''} to the completed folder?
 								These tasks will be moved to backlog/completed/ and removed from the board.
 							</p>
@@ -195,7 +195,7 @@ const CleanupModal: React.FC<CleanupModalProps> = ({ isOpen, onClose, onSuccess 
 						<button
 							onClick={handleClose}
 							disabled={isExecuting}
-							className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-md hover:bg-gray-200 dark:hover:bg-gray-600 disabled:opacity-50 transition-colors duration-200"
+							className="rounded-md bg-surface-muted px-4 py-2 text-sm font-medium text-foreground-muted transition-colors duration-200 hover:bg-surface-muted-strong disabled:opacity-50"
 						>
 							Cancel
 						</button>
@@ -206,7 +206,7 @@ const CleanupModal: React.FC<CleanupModalProps> = ({ isOpen, onClose, onSuccess 
 									<button
 										onClick={() => setShowConfirmation(true)}
 										disabled={isLoadingPreview || isExecuting}
-										className="px-4 py-2 text-sm font-medium text-white bg-blue-500 dark:bg-blue-600 rounded-md hover:bg-blue-600 dark:hover:bg-blue-700 disabled:opacity-50 transition-colors duration-200"
+										className="rounded-md bg-brand px-4 py-2 text-sm font-medium text-foreground-inverse transition-colors duration-200 hover:bg-brand-emphasis disabled:opacity-50"
 									>
 										Continue
 									</button>
@@ -214,7 +214,7 @@ const CleanupModal: React.FC<CleanupModalProps> = ({ isOpen, onClose, onSuccess 
 									<button
 										onClick={handleExecuteCleanup}
 										disabled={isExecuting}
-										className="px-4 py-2 text-sm font-medium text-white bg-red-500 dark:bg-red-600 rounded-md hover:bg-red-600 dark:hover:bg-red-700 disabled:opacity-50 transition-colors duration-200"
+										className="rounded-md bg-danger px-4 py-2 text-sm font-medium text-foreground-inverse transition-colors duration-200 hover:bg-danger-emphasis disabled:opacity-50"
 									>
 										{isExecuting ? 'Moving Tasks...' : `Move ${previewCount} Task${previewCount !== 1 ? 's' : ''}`}
 									</button>

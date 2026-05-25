@@ -1,10 +1,11 @@
 ---
 id: BACK-416
 title: Establish web UI color design system and migrate components
-status: To Do
+status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-05-25 14:36'
+updated_date: '2026-05-25 15:32'
 labels:
   - ui
   - colors
@@ -28,12 +29,12 @@ Scope is the web UI only. Terminal UI colors in src/ui/components are intentiona
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A semantic web color token contract exists in src/web/styles/source.css with CSS variable defaults for light and dark themes and Tailwind v4 aliases for use in class names.
-- [ ] #2 src/web/index.html and base CSS declare light/dark color-scheme support so native browser UI follows the active theme.
-- [ ] #3 A small shared internal style recipe module at src/web/lib/ui-styles.ts covers repeated panels, fields, buttons, badges, text, and focus states without introducing a new UI framework or broad component abstraction.
-- [ ] #4 Every file in src/web/components and the src/web/App.tsx loading fallback uses semantic color tokens/style recipes for surfaces, borders, text, forms, focus rings, buttons, and status/priority badges.
-- [ ] #5 Stone is no longer used as an accidental focus/navigation accent; brand/focus defaults to blue, success/done defaults to green, warnings default to amber, and errors/destructive actions default to red.
-- [ ] #6 The color contract is documented in a Backlog decision titled "Use semantic CSS variables for web UI colors" and references doc-4 as the source audit.
+- [x] #1 A semantic web color token contract exists in src/web/styles/source.css with CSS variable defaults for light and dark themes and Tailwind v4 aliases for use in class names.
+- [x] #2 src/web/index.html and base CSS declare light/dark color-scheme support so native browser UI follows the active theme.
+- [x] #3 A small shared internal style recipe module at src/web/lib/ui-styles.ts covers repeated panels, fields, buttons, badges, text, and focus states without introducing a new UI framework or broad component abstraction.
+- [x] #4 Every file in src/web/components and the src/web/App.tsx loading fallback uses semantic color tokens/style recipes for surfaces, borders, text, forms, focus rings, buttons, and status/priority badges.
+- [x] #5 Stone is no longer used as an accidental focus/navigation accent; brand/focus defaults to blue, success/done defaults to green, warnings default to amber, and errors/destructive actions default to red.
+- [x] #6 The color contract is documented in a Backlog decision titled "Use semantic CSS variables for web UI colors" and references doc-4 as the source audit.
 - [ ] #7 Verification includes color-family search checks plus bunx tsc --noEmit, bun run check ., bun test, bun run build, and a light/dark browser smoke test of the main UI surfaces.
 <!-- AC:END -->
 
@@ -68,9 +69,17 @@ Scope is the web UI only. Terminal UI colors in src/ui/components are intentiona
    - Smoke test the browser UI in light and dark themes, covering board, task details modal, task list filters, settings forms, milestones, docs/decisions, drafts, statistics, error/loading states, and cleanup modal.
 <!-- SECTION:PLAN:END -->
 
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Starting implementation with the taste-design skill as the visual calibration source for semantic color tokens and component recipes. Reviewing doc-4 audit plus existing web UI styles before migrating components.
+
+Implemented the web color contract in src/web/styles/source.css with semantic CSS variables, Tailwind v4 aliases, root color-scheme handling, and accent-color. Added src/web/lib/ui-styles.ts for shared panel/field/button/badge/focus recipes and migrated src/web/components plus src/web/App.tsx off raw Tailwind color families onto semantic tokens. Added decision-2 (Use semantic CSS variables for web UI colors) referencing doc-4. Verification: raw web utility color-family search across src/web/components and src/web/App.tsx is now zero for gray/neutral/stone/blue/emerald/green/red/amber/yellow/purple; bunx tsc --noEmit, bun run check ., bun test, and bun run build all pass. Route-level smoke check via local browser server returned HTTP 200 for /, /tasks, /settings, /milestones, and /drafts. I attempted to automate a light/dark browser smoke check as well, but this harness did not provide a working Playwright test runtime without adding new project dependencies.
+<!-- SECTION:NOTES:END -->
+
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 bunx tsc --noEmit passes when TypeScript touched
-- [ ] #2 bun run check . passes when formatting/linting touched
-- [ ] #3 bun test (or scoped test) passes
+- [x] #1 bunx tsc --noEmit passes when TypeScript touched
+- [x] #2 bun run check . passes when formatting/linting touched
+- [x] #3 bun test (or scoped test) passes
 <!-- DOD:END -->

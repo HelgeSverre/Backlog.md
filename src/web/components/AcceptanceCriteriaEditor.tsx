@@ -78,7 +78,7 @@ const AcceptanceCriteriaEditor: React.FC<Props> = ({
 
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 transition-colors duration-200">
+      <label className="block text-sm font-medium text-foreground-muted mb-1 transition-colors duration-200">
         {label}
       </label>
       <ul className="space-y-2">
@@ -86,7 +86,7 @@ const AcceptanceCriteriaEditor: React.FC<Props> = ({
           <li key={c.index} className="flex items-center gap-2">
             <input
               type="checkbox"
-              className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+              className="h-4 w-4 rounded border-border-strong text-brand focus:ring-focus"
               checked={c.checked}
               onChange={(e) => handleToggle(c.index, e.target.checked)}
               disabled={disableToggle}
@@ -97,12 +97,12 @@ const AcceptanceCriteriaEditor: React.FC<Props> = ({
               value={c.text}
               onChange={(e) => handleTextChange(c.index, e.target.value)}
               onInput={(e) => autoResize(e.currentTarget)}
-              className="flex-1 px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-stone-500 dark:focus:ring-stone-400 focus:border-transparent transition-colors duration-200 resize-none overflow-hidden leading-5"
+              className="flex-1 px-2 py-1 text-sm border border-border-strong rounded-md bg-surface text-foreground focus:outline-none focus:ring-2 focus:ring-focus focus:border-transparent transition-colors duration-200 resize-none overflow-hidden leading-5"
             />
             <button
               type="button"
               onClick={() => handleRemove(c.index)}
-              className="px-2 py-1 text-sm text-red-600 dark:text-red-400 hover:underline"
+              className="px-2 py-1 text-sm text-danger hover:underline"
             >
               Remove
             </button>
@@ -116,12 +116,12 @@ const AcceptanceCriteriaEditor: React.FC<Props> = ({
             onChange={(e) => setNewCriterion(e.target.value)}
             onInput={(e) => autoResize(e.currentTarget)}
             placeholder="New criterion"
-            className="flex-1 px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-stone-500 dark:focus:ring-stone-400 focus:border-transparent transition-colors duration-200 resize-none overflow-hidden leading-5"
+            className="flex-1 px-2 py-1 text-sm border border-border-strong rounded-md bg-surface text-foreground focus:outline-none focus:ring-2 focus:ring-focus focus:border-transparent transition-colors duration-200 resize-none overflow-hidden leading-5"
           />
           <button
             type="button"
             onClick={handleAdd}
-            className="px-2 py-1 text-sm bg-blue-500 dark:bg-blue-600 text-white rounded-md hover:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-gray-800 focus:ring-blue-400 dark:focus:ring-blue-500 transition-colors duration-200"
+            className="rounded-md bg-brand px-2 py-1 text-sm text-foreground-inverse transition-colors duration-200 hover:bg-brand-emphasis focus:outline-none focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:ring-offset-canvas"
           >
             Add
           </button>

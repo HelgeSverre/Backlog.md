@@ -219,8 +219,8 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 						<div
 							className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
 								index <= currentIndex
-									? "bg-blue-500 dark:bg-blue-600 text-white"
-									: "bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400"
+									? "bg-brand text-foreground-inverse"
+									: "bg-surface-muted-strong text-foreground-subtle"
 							}`}
 						>
 							{index + 1}
@@ -229,8 +229,8 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 							<div
 								className={`w-12 h-1 mx-1 ${
 									index < currentIndex
-										? "bg-blue-500 dark:bg-blue-600"
-										: "bg-gray-200 dark:bg-gray-700"
+										? "bg-brand"
+										: "bg-surface-muted-strong"
 								}`}
 							/>
 						)}
@@ -242,8 +242,8 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 
 	const renderProjectNameStep = () => (
 		<div>
-			<h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Project Name</h2>
-			<p className="text-gray-600 dark:text-gray-400 mb-6">
+			<h2 className="text-xl font-semibold text-foreground mb-4">Project Name</h2>
+			<p className="text-foreground-muted mb-6">
 				Enter a name for your project. This will be displayed in the UI and used for identification.
 			</p>
 			<input
@@ -251,7 +251,7 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 				value={projectName}
 				onChange={(e) => setProjectName(e.target.value)}
 				placeholder="My Awesome Project"
-				className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-blue-500 transition-colors duration-200"
+				className="w-full px-4 py-3 border border-border-strong rounded-lg text-foreground bg-surface focus:outline-none focus:ring-2 focus:ring-focus transition-colors duration-200"
 				autoFocus
 			/>
 		</div>
@@ -259,16 +259,16 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 
 	const renderIntegrationModeStep = () => (
 		<div>
-			<h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">AI Integration Mode</h2>
-			<p className="text-gray-600 dark:text-gray-400 mb-6">
+			<h2 className="text-xl font-semibold text-foreground mb-4">AI Integration Mode</h2>
+			<p className="text-foreground-muted mb-6">
 				How would you like your AI tools to connect to Backlog.md?
 			</p>
 			<div className="space-y-3">
 				<label
 					className={`flex items-start p-4 border rounded-lg cursor-pointer transition-colors ${
 						integrationMode === "mcp"
-							? "border-blue-500 bg-blue-50 dark:bg-blue-900/20"
-							: "border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700/50"
+							? "border-brand bg-brand-soft"
+							: "border-border-strong hover:bg-surface-muted"
 					}`}
 				>
 					<input
@@ -280,10 +280,10 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 						className="mt-1 mr-3"
 					/>
 					<div>
-						<div className="font-medium text-gray-900 dark:text-gray-100">
+						<div className="font-medium text-foreground">
 							MCP Connector (Recommended)
 						</div>
-						<div className="text-sm text-gray-500 dark:text-gray-400">
+						<div className="text-sm text-foreground-subtle">
 							For Claude Code, Codex, Gemini CLI, Kiro, Cursor, etc. Agents learn the Backlog.md workflow through
 							MCP tools, resources, and prompts.
 						</div>
@@ -293,8 +293,8 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 				<label
 					className={`flex items-start p-4 border rounded-lg cursor-pointer transition-colors ${
 						integrationMode === "cli"
-							? "border-blue-500 bg-blue-50 dark:bg-blue-900/20"
-							: "border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700/50"
+							? "border-brand bg-brand-soft"
+							: "border-border-strong hover:bg-surface-muted"
 					}`}
 				>
 					<input
@@ -306,10 +306,10 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 						className="mt-1 mr-3"
 					/>
 					<div>
-						<div className="font-medium text-gray-900 dark:text-gray-100">
+						<div className="font-medium text-foreground">
 							CLI Commands (Broader Compatibility)
 						</div>
-						<div className="text-sm text-gray-500 dark:text-gray-400">
+						<div className="text-sm text-foreground-subtle">
 							Agents will use Backlog.md by invoking CLI commands directly. Creates instruction files for
 							various AI tools.
 						</div>
@@ -319,8 +319,8 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 				<label
 					className={`flex items-start p-4 border rounded-lg cursor-pointer transition-colors ${
 						integrationMode === "none"
-							? "border-blue-500 bg-blue-50 dark:bg-blue-900/20"
-							: "border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700/50"
+							? "border-brand bg-brand-soft"
+							: "border-border-strong hover:bg-surface-muted"
 					}`}
 				>
 					<input
@@ -332,8 +332,8 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 						className="mt-1 mr-3"
 					/>
 					<div>
-						<div className="font-medium text-gray-900 dark:text-gray-100">Skip for Now</div>
-						<div className="text-sm text-gray-500 dark:text-gray-400">
+						<div className="font-medium text-foreground">Skip for Now</div>
+						<div className="text-sm text-foreground-subtle">
 							Continue without setting up AI integration. You can configure this later.
 						</div>
 					</div>
@@ -344,8 +344,8 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 
 	const renderMcpClientsStep = () => (
 		<div>
-			<h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">MCP Client Setup</h2>
-			<p className="text-gray-600 dark:text-gray-400 mb-6">
+			<h2 className="text-xl font-semibold text-foreground mb-4">MCP Client Setup</h2>
+			<p className="text-foreground-muted mb-6">
 				Select the AI tools you want to configure for MCP integration. The setup will run automatically.
 			</p>
 			<div className="space-y-3">
@@ -363,8 +363,8 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 						key={client.id}
 						className={`flex items-start p-4 border rounded-lg cursor-pointer transition-colors ${
 							selectedMcpClients.includes(client.id)
-								? "border-blue-500 bg-blue-50 dark:bg-blue-900/20"
-								: "border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700/50"
+								? "border-brand bg-brand-soft"
+								: "border-border-strong hover:bg-surface-muted"
 						}`}
 					>
 						<input
@@ -374,14 +374,14 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 							className="mt-1 mr-3"
 						/>
 						<div>
-							<div className="font-medium text-gray-900 dark:text-gray-100">{client.label}</div>
-							<div className="text-sm text-gray-500 dark:text-gray-400">{client.description}</div>
+							<div className="font-medium text-foreground">{client.label}</div>
+							<div className="text-sm text-foreground-subtle">{client.description}</div>
 						</div>
 					</label>
 				))}
 			</div>
 			{selectedMcpClients.length === 0 && (
-				<p className="mt-4 text-sm text-amber-600 dark:text-amber-400">
+				<p className="mt-4 text-sm text-warning">
 					💡 Select at least one option to configure MCP integration, or go back to choose a different mode.
 				</p>
 			)}
@@ -390,8 +390,8 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 
 	const renderAgentFilesStep = () => (
 		<div>
-			<h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Agent Instruction Files</h2>
-			<p className="text-gray-600 dark:text-gray-400 mb-6">
+			<h2 className="text-xl font-semibold text-foreground mb-4">Agent Instruction Files</h2>
+			<p className="text-foreground-muted mb-6">
 				Select which instruction files to create for CLI-based AI tools.
 			</p>
 			<div className="space-y-3">
@@ -413,8 +413,8 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 						key={file.id}
 						className={`flex items-start p-4 border rounded-lg cursor-pointer transition-colors ${
 							selectedAgentFiles.includes(file.id)
-								? "border-blue-500 bg-blue-50 dark:bg-blue-900/20"
-								: "border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700/50"
+								? "border-brand bg-brand-soft"
+								: "border-border-strong hover:bg-surface-muted"
 						}`}
 					>
 						<input
@@ -424,14 +424,14 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 							className="mt-1 mr-3"
 						/>
 						<div>
-							<div className="font-medium text-gray-900 dark:text-gray-100">{file.label}</div>
-							<div className="text-sm text-gray-500 dark:text-gray-400">{file.description}</div>
+							<div className="font-medium text-foreground">{file.label}</div>
+							<div className="text-sm text-foreground-subtle">{file.description}</div>
 						</div>
 					</label>
 				))}
 			</div>
 
-			<div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+			<div className="mt-6 pt-6 border-t border-border">
 				<label className="flex items-start cursor-pointer">
 					<input
 						type="checkbox"
@@ -440,10 +440,10 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 						className="mt-1 mr-3"
 					/>
 					<div>
-						<div className="font-medium text-gray-900 dark:text-gray-100">
+						<div className="font-medium text-foreground">
 							Install Claude Code Backlog.md Agent
 						</div>
-						<div className="text-sm text-gray-500 dark:text-gray-400">
+						<div className="text-sm text-foreground-subtle">
 							Adds configuration under .claude/agents/ for enhanced Claude Code integration
 						</div>
 					</div>
@@ -454,10 +454,10 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 
 	const renderAdvancedConfigStep = () => (
 		<div>
-			<h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Advanced Settings</h2>
+			<h2 className="text-xl font-semibold text-foreground mb-4">Advanced Settings</h2>
 
 			<div className="mb-6">
-				<h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Backlog Folder</h3>
+				<h3 className="text-sm font-medium text-foreground-muted mb-3">Backlog Folder</h3>
 				<div className="space-y-3">
 					{([
 						{
@@ -480,8 +480,8 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 							key={option.id}
 							className={`flex items-start p-4 border rounded-lg cursor-pointer transition-colors ${
 								backlogDirectorySource === option.id
-									? "border-blue-500 bg-blue-50 dark:bg-blue-900/20"
-									: "border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700/50"
+									? "border-brand bg-brand-soft"
+									: "border-border-strong hover:bg-surface-muted"
 							}`}
 						>
 							<input
@@ -501,15 +501,15 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 								className="mt-1 mr-3"
 							/>
 							<div>
-								<div className="font-medium text-gray-900 dark:text-gray-100">{option.label}</div>
-								<div className="text-sm text-gray-500 dark:text-gray-400">{option.description}</div>
+								<div className="font-medium text-foreground">{option.label}</div>
+								<div className="text-sm text-foreground-subtle">{option.description}</div>
 							</div>
 						</label>
 					))}
 				</div>
 				{backlogDirectorySource === "custom" && (
 					<div className="mt-4">
-						<label className="block text-sm text-gray-700 dark:text-gray-300 mb-1">
+						<label className="block text-sm text-foreground-muted mb-1">
 							Project-relative backlog directory
 						</label>
 						<input
@@ -517,16 +517,16 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 							value={backlogDirectory}
 							onChange={(e) => setBacklogDirectory(e.target.value)}
 							placeholder="e.g. planning/backlog"
-							className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-700"
+							className="w-full px-3 py-2 border border-border-strong rounded-lg text-foreground bg-surface"
 						/>
-						<p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+						<p className="text-xs text-foreground-subtle mt-1">
 							This path is stored in {rootConfigPath ?? "backlog.config.yml"} and resolved from the project root.
 						</p>
 					</div>
 				)}
 				{backlogDirectorySource !== "custom" && (
 					<div className="mt-4">
-						<label className="block text-sm text-gray-700 dark:text-gray-300 mb-3">Config Location</label>
+						<label className="block text-sm text-foreground-muted mb-3">Config Location</label>
 						<div className="space-y-3">
 							{([
 								{
@@ -544,8 +544,8 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 									key={option.id}
 									className={`flex items-start p-4 border rounded-lg cursor-pointer transition-colors ${
 										configLocation === option.id
-											? "border-blue-500 bg-blue-50 dark:bg-blue-900/20"
-											: "border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700/50"
+											? "border-brand bg-brand-soft"
+											: "border-border-strong hover:bg-surface-muted"
 									}`}
 								>
 									<input
@@ -557,8 +557,8 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 										className="mt-1 mr-3"
 									/>
 									<div>
-										<div className="font-medium text-gray-900 dark:text-gray-100">{option.label}</div>
-										<div className="text-sm text-gray-500 dark:text-gray-400">{option.description}</div>
+										<div className="font-medium text-foreground">{option.label}</div>
+										<div className="text-sm text-foreground-subtle">{option.description}</div>
 									</div>
 								</label>
 							))}
@@ -574,14 +574,14 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 					onChange={(e) => setShowAdvancedConfig(e.target.checked)}
 					className="mr-3"
 				/>
-				<span className="text-gray-700 dark:text-gray-300">Configure advanced settings now</span>
+				<span className="text-foreground-muted">Configure advanced settings now</span>
 			</label>
 
 			{showAdvancedConfig && (
-				<div className="space-y-6 border-t border-gray-200 dark:border-gray-700 pt-6">
+				<div className="space-y-6 border-t border-border pt-6">
 					{/* Branch Settings */}
 					<div>
-						<h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Branch Settings</h3>
+						<h3 className="text-sm font-medium text-foreground-muted mb-3">Branch Settings</h3>
 						<div className="space-y-3">
 							<label className="flex items-center cursor-pointer">
 								<input
@@ -597,8 +597,8 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 									className="mr-3"
 								/>
 								<div>
-									<span className="text-gray-900 dark:text-gray-100">Check task states across branches</span>
-									<p className="text-xs text-gray-500 dark:text-gray-400">
+									<span className="text-foreground">Check task states across branches</span>
+									<p className="text-xs text-foreground-subtle">
 										Ensures accurate task tracking across branches
 									</p>
 								</div>
@@ -616,15 +616,15 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 											className="mr-3"
 										/>
 										<div>
-											<span className="text-gray-900 dark:text-gray-100">Include remote branches</span>
-											<p className="text-xs text-gray-500 dark:text-gray-400">
+											<span className="text-foreground">Include remote branches</span>
+											<p className="text-xs text-foreground-subtle">
 												Required for accessing tasks from remote repos
 											</p>
 										</div>
 									</label>
 
 									<div className="ml-6">
-										<label className="block text-sm text-gray-700 dark:text-gray-300 mb-1">
+										<label className="block text-sm text-foreground-muted mb-1">
 											Active branch days
 										</label>
 										<input
@@ -638,7 +638,7 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 											}
 											min={1}
 											max={365}
-											className="w-24 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-700"
+											className="w-24 px-3 py-2 border border-border-strong rounded-lg text-foreground bg-surface"
 										/>
 									</div>
 								</>
@@ -648,7 +648,7 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 
 					{/* Git Settings */}
 					<div>
-						<h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Git Settings</h3>
+						<h3 className="text-sm font-medium text-foreground-muted mb-3">Git Settings</h3>
 						<div className="space-y-3">
 							<label className="flex items-center cursor-pointer">
 								<input
@@ -660,8 +660,8 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 									className="mr-3"
 								/>
 								<div>
-									<span className="text-gray-900 dark:text-gray-100">Auto-commit changes</span>
-									<p className="text-xs text-gray-500 dark:text-gray-400">
+									<span className="text-foreground">Auto-commit changes</span>
+									<p className="text-xs text-foreground-subtle">
 										Creates commits automatically after CLI changes
 									</p>
 								</div>
@@ -677,8 +677,8 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 									className="mr-3"
 								/>
 								<div>
-									<span className="text-gray-900 dark:text-gray-100">Bypass git hooks</span>
-									<p className="text-xs text-gray-500 dark:text-gray-400">
+									<span className="text-foreground">Bypass git hooks</span>
+									<p className="text-xs text-foreground-subtle">
 										Use --no-verify flag to skip pre-commit hooks
 									</p>
 								</div>
@@ -688,7 +688,7 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 
 					{/* ID Formatting */}
 					<div>
-						<h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">ID Formatting</h3>
+						<h3 className="text-sm font-medium text-foreground-muted mb-3">ID Formatting</h3>
 						<label className="flex items-center cursor-pointer">
 							<input
 								type="checkbox"
@@ -702,15 +702,15 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 								className="mr-3"
 							/>
 							<div>
-								<span className="text-gray-900 dark:text-gray-100">Zero-padded IDs</span>
-								<p className="text-xs text-gray-500 dark:text-gray-400">
+								<span className="text-foreground">Zero-padded IDs</span>
+								<p className="text-xs text-foreground-subtle">
 									Example: task-001 instead of task-1
 								</p>
 							</div>
 						</label>
 						{advancedConfig.zeroPaddedIds !== null && (
 							<div className="ml-6 mt-2">
-								<label className="block text-sm text-gray-700 dark:text-gray-300 mb-1">
+								<label className="block text-sm text-foreground-muted mb-1">
 									Number of digits
 								</label>
 								<input
@@ -724,14 +724,14 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 									}
 									min={1}
 									max={10}
-									className="w-24 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-700"
+									className="w-24 px-3 py-2 border border-border-strong rounded-lg text-foreground bg-surface"
 								/>
 							</div>
 						)}
 
 						{/* Task Prefix */}
 						<div className="mt-4">
-							<label className="block text-sm text-gray-700 dark:text-gray-300 mb-1">
+							<label className="block text-sm text-foreground-muted mb-1">
 								Task prefix
 							</label>
 							<input
@@ -744,9 +744,9 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 									}))
 								}
 								placeholder="task"
-								className="w-32 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-700"
+								className="w-32 px-3 py-2 border border-border-strong rounded-lg text-foreground bg-surface"
 							/>
-							<p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+							<p className="text-xs text-foreground-subtle mt-1">
 								Letters only. Cannot be changed later. Examples: JIRA, BUG, ISSUE
 							</p>
 						</div>
@@ -754,7 +754,7 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 
 					{/* Editor */}
 					<div>
-						<h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Editor</h3>
+						<h3 className="text-sm font-medium text-foreground-muted mb-3">Editor</h3>
 						<input
 							type="text"
 							value={advancedConfig.defaultEditor}
@@ -762,19 +762,19 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 								setAdvancedConfig((prev) => ({ ...prev, defaultEditor: e.target.value }))
 							}
 							placeholder="e.g., code --wait, vim, nano"
-							className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-700"
+							className="w-full px-3 py-2 border border-border-strong rounded-lg text-foreground bg-surface"
 						/>
-						<p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+						<p className="text-xs text-foreground-subtle mt-1">
 							Leave blank to use system default
 						</p>
 					</div>
 
 					{/* Web UI Settings */}
 					<div>
-						<h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Web UI</h3>
+						<h3 className="text-sm font-medium text-foreground-muted mb-3">Web UI</h3>
 						<div className="space-y-3">
 							<div>
-								<label className="block text-sm text-gray-700 dark:text-gray-300 mb-1">
+								<label className="block text-sm text-foreground-muted mb-1">
 									Default port
 								</label>
 								<input
@@ -788,7 +788,7 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 									}
 									min={1}
 									max={65535}
-									className="w-32 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-700"
+									className="w-32 px-3 py-2 border border-border-strong rounded-lg text-foreground bg-surface"
 								/>
 							</div>
 
@@ -801,7 +801,7 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 									}
 									className="mr-3"
 								/>
-								<span className="text-gray-900 dark:text-gray-100">Auto-open browser</span>
+								<span className="text-foreground">Auto-open browser</span>
 							</label>
 						</div>
 					</div>
@@ -812,17 +812,17 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 
 	const renderSummaryStep = () => (
 		<div>
-			<h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Ready to Initialize</h2>
-			<p className="text-gray-600 dark:text-gray-400 mb-6">Review your configuration before initializing:</p>
+			<h2 className="text-xl font-semibold text-foreground mb-4">Ready to Initialize</h2>
+			<p className="text-foreground-muted mb-6">Review your configuration before initializing:</p>
 
-			<div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4 space-y-3 text-sm">
+			<div className="bg-surface-muted rounded-lg p-4 space-y-3 text-sm">
 				<div className="flex justify-between">
-					<span className="text-gray-600 dark:text-gray-400">Project Name:</span>
-					<span className="font-medium text-gray-900 dark:text-gray-100">{projectName}</span>
+					<span className="text-foreground-muted">Project Name:</span>
+					<span className="font-medium text-foreground">{projectName}</span>
 				</div>
 				<div className="flex justify-between">
-					<span className="text-gray-600 dark:text-gray-400">Integration Mode:</span>
-					<span className="font-medium text-gray-900 dark:text-gray-100">
+					<span className="text-foreground-muted">Integration Mode:</span>
+					<span className="font-medium text-foreground">
 						{integrationMode === "mcp"
 							? "MCP Connector"
 							: integrationMode === "cli"
@@ -831,47 +831,47 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 					</span>
 				</div>
 				<div className="flex justify-between">
-					<span className="text-gray-600 dark:text-gray-400">Backlog Directory:</span>
-					<span className="font-medium text-gray-900 dark:text-gray-100">{backlogDirectory}</span>
+					<span className="text-foreground-muted">Backlog Directory:</span>
+					<span className="font-medium text-foreground">{backlogDirectory}</span>
 				</div>
 				<div className="flex justify-between">
-					<span className="text-gray-600 dark:text-gray-400">Config Location:</span>
-					<span className="font-medium text-gray-900 dark:text-gray-100">
+					<span className="text-foreground-muted">Config Location:</span>
+					<span className="font-medium text-foreground">
 						{configLocation === "root" ? "backlog.config.yml" : `${backlogDirectory}/config.yml`}
 					</span>
 				</div>
 				{integrationMode === "mcp" && selectedMcpClients.length > 0 && (
 					<div className="flex justify-between">
-						<span className="text-gray-600 dark:text-gray-400">MCP Clients:</span>
-						<span className="font-medium text-gray-900 dark:text-gray-100">
+						<span className="text-foreground-muted">MCP Clients:</span>
+						<span className="font-medium text-foreground">
 							{selectedMcpClients.join(", ")}
 						</span>
 					</div>
 				)}
 				{integrationMode === "cli" && selectedAgentFiles.length > 0 && (
 					<div className="flex justify-between">
-						<span className="text-gray-600 dark:text-gray-400">Agent Files:</span>
-						<span className="font-medium text-gray-900 dark:text-gray-100">
+						<span className="text-foreground-muted">Agent Files:</span>
+						<span className="font-medium text-foreground">
 							{selectedAgentFiles.length} files
 						</span>
 					</div>
 				)}
 				{integrationMode === "cli" && installClaudeAgent && (
 					<div className="flex justify-between">
-						<span className="text-gray-600 dark:text-gray-400">Claude Agent:</span>
-						<span className="font-medium text-green-600 dark:text-green-400">Will be installed</span>
+						<span className="text-foreground-muted">Claude Agent:</span>
+						<span className="font-medium text-success">Will be installed</span>
 					</div>
 				)}
 				<div className="flex justify-between">
-					<span className="text-gray-600 dark:text-gray-400">Advanced Config:</span>
-					<span className="font-medium text-gray-900 dark:text-gray-100">
+					<span className="text-foreground-muted">Advanced Config:</span>
+					<span className="font-medium text-foreground">
 						{showAdvancedConfig ? "Customized" : "Defaults"}
 					</span>
 				</div>
 				{showAdvancedConfig && advancedConfig.taskPrefix && (
 					<div className="flex justify-between">
-						<span className="text-gray-600 dark:text-gray-400">Task Prefix:</span>
-						<span className="font-medium text-gray-900 dark:text-gray-100">
+						<span className="text-foreground-muted">Task Prefix:</span>
+						<span className="font-medium text-foreground">
 							{advancedConfig.taskPrefix.toUpperCase()}
 						</span>
 					</div>
@@ -879,10 +879,10 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 			</div>
 
 			{Object.keys(mcpSetupResults).length > 0 && (
-				<div className="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-					<h3 className="text-sm font-medium text-blue-800 dark:text-blue-300 mb-2">Setup Progress:</h3>
+				<div className="mt-4 rounded-lg bg-brand-soft p-4">
+					<h3 className="mb-2 text-sm font-medium text-brand">Setup Progress:</h3>
 					{Object.entries(mcpSetupResults).map(([client, result]) => (
-						<div key={client} className="text-sm text-blue-700 dark:text-blue-400">
+						<div key={client} className="text-sm text-brand">
 							{client}: {result}
 						</div>
 					))}
@@ -926,13 +926,13 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 	};
 
 	return (
-		<div className="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900 transition-colors duration-200 p-4">
-			<div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 max-w-2xl w-full">
+		<div className="min-h-[100dvh] flex items-center justify-center bg-canvas transition-colors duration-200 p-4">
+			<div className="bg-surface rounded-lg shadow-lg p-8 max-w-2xl w-full">
 				{/* Header */}
 				<div className="text-center mb-6">
-					<div className="inline-flex items-center justify-center w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full mb-3">
+					<div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft">
 						<svg
-							className="w-6 h-6 text-blue-600 dark:text-blue-400"
+							className="h-6 w-6 text-brand"
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
@@ -945,7 +945,7 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 							/>
 						</svg>
 					</div>
-					<h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">Initialize Backlog.md</h1>
+					<h1 className="text-xl font-bold text-foreground">Initialize Backlog.md</h1>
 				</div>
 
 				{/* Step Indicator */}
@@ -953,8 +953,8 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 
 				{/* Error Message */}
 				{error && (
-					<div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-700 rounded-lg">
-						<p className="text-sm text-red-700 dark:text-red-400">{error}</p>
+					<div className="mb-6 rounded-lg border border-danger-soft bg-danger-soft p-4">
+						<p className="text-sm text-danger">{error}</p>
 					</div>
 				)}
 
@@ -967,7 +967,7 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 							type="button"
 							onClick={handleBack}
 							disabled={currentStep === "projectName" || isInitializing}
-							className="px-4 py-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-600 disabled:opacity-50 transition-colors duration-200"
+							className="px-4 py-2 text-foreground-muted bg-surface border border-border-strong rounded-lg hover:bg-surface-muted disabled:opacity-50 transition-colors duration-200"
 						>
 							Back
 						</button>
@@ -977,7 +977,7 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 								type="button"
 								onClick={handleInitialize}
 								disabled={isInitializing}
-								className="px-6 py-2 bg-blue-500 dark:bg-blue-600 text-white rounded-lg hover:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-blue-500 disabled:opacity-50 transition-colors duration-200 font-medium"
+								className="px-6 py-2 bg-brand text-foreground-inverse rounded-lg hover:bg-brand-emphasis focus:outline-none focus:ring-2 focus:ring-focus disabled:opacity-50 transition-colors duration-200 font-medium"
 							>
 								{isInitializing ? (
 									<span className="flex items-center">
@@ -1000,7 +1000,7 @@ const InitializationScreen: React.FC<InitializationScreenProps> = ({ onInitializ
 								type="button"
 								onClick={handleNext}
 								disabled={!canProceed()}
-								className="px-6 py-2 bg-blue-500 dark:bg-blue-600 text-white rounded-lg hover:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-blue-500 disabled:opacity-50 transition-colors duration-200 font-medium"
+								className="px-6 py-2 bg-brand text-foreground-inverse rounded-lg hover:bg-brand-emphasis focus:outline-none focus:ring-2 focus:ring-focus disabled:opacity-50 transition-colors duration-200 font-medium"
 							>
 								Next
 							</button>

@@ -7,14 +7,14 @@ const ThemeToggle: React.FC = () => {
 		return (
 			<button
 				onClick={toggleTheme}
-				className="rounded-md p-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-stone-500 focus:ring-offset-2 dark:focus:ring-stone-400 dark:focus:ring-offset-neutral-950"
+				className="rounded-md p-1.5 hover:bg-surface-muted transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:ring-offset-canvas"
 				aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
 				title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
 			>
 			{theme === 'light' ? (
 				// Moon icon - show when in light mode (to switch to dark)
 				<svg
-					className="h-[18px] w-[18px] text-neutral-600 dark:text-neutral-400"
+					className="h-[18px] w-[18px] text-foreground-muted"
 					fill="currentColor"
 					viewBox="0 0 24 24"
 					xmlns="http://www.w3.org/2000/svg"
@@ -24,7 +24,7 @@ const ThemeToggle: React.FC = () => {
 			) : (
 				// Sun icon - show when in dark mode (to switch to light)
 				<svg
-					className="h-[18px] w-[18px] text-neutral-600 dark:text-neutral-400"
+					className="h-[18px] w-[18px] text-foreground-muted"
 					fill="currentColor"
 					viewBox="0 0 24 24"
 					xmlns="http://www.w3.org/2000/svg"
