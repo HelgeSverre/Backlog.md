@@ -2,7 +2,7 @@
 id: decision-2
 title: Use semantic CSS variables for web UI colors
 date: '2026-05-25 15:21'
-status: proposed
+status: accepted
 ---
 ## Context
 

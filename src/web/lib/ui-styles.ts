@@ -32,22 +32,35 @@ export const uiStyles = {
 	panelInset: "rounded-lg border border-border bg-surface-muted/80 transition-colors duration-200",
 	field:
 		"w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-foreground placeholder:text-foreground-subtle transition-colors duration-200 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-focus disabled:cursor-not-allowed disabled:opacity-60",
+	searchFieldShell:
+		"relative rounded-lg border border-border-strong bg-surface transition-[border-color,box-shadow,background-color] duration-200 focus-within:border-transparent focus-within:ring-2 focus-within:ring-focus",
+	searchFieldInput:
+		"h-9 w-full bg-transparent py-2 text-sm text-foreground placeholder:text-foreground-subtle focus:outline-none",
 	label: "text-sm font-medium text-foreground",
 	helpText: "text-xs text-foreground-muted",
 	primaryButton:
-		"inline-flex items-center justify-center rounded-lg bg-brand px-3 py-1.5 text-sm font-medium text-foreground-inverse transition-colors duration-200 hover:bg-brand-emphasis focus:outline-none focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:ring-offset-canvas disabled:cursor-not-allowed disabled:opacity-60",
+		"inline-flex items-center justify-center rounded-lg bg-brand px-3 py-1.5 text-sm font-medium text-foreground-inverse transition-colors duration-200 hover:bg-brand-emphasis focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:cursor-not-allowed disabled:opacity-60",
 	secondaryButton:
-		"inline-flex items-center justify-center rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium text-foreground-muted transition-colors duration-200 hover:bg-surface-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:ring-offset-canvas disabled:cursor-not-allowed disabled:opacity-60",
+		"inline-flex items-center justify-center rounded-lg border border-border bg-surface px-3 py-1.5 text-sm font-medium text-foreground-muted transition-colors duration-200 hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:cursor-not-allowed disabled:opacity-60",
 	dangerButton:
-		"inline-flex items-center justify-center rounded-lg bg-danger px-3 py-1.5 text-sm font-medium text-foreground-inverse transition-colors duration-200 hover:bg-danger-emphasis focus:outline-none focus:ring-2 focus:ring-danger focus:ring-offset-2 focus:ring-offset-canvas disabled:cursor-not-allowed disabled:opacity-60",
+		"inline-flex items-center justify-center rounded-lg bg-danger px-3 py-1.5 text-sm font-medium text-foreground-inverse transition-colors duration-200 hover:bg-danger-emphasis focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:cursor-not-allowed disabled:opacity-60",
 	subtleIconButton:
-		"inline-flex items-center justify-center rounded-md text-foreground-subtle transition-colors duration-200 hover:bg-surface-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:ring-offset-canvas disabled:cursor-not-allowed disabled:opacity-60",
+		"inline-flex items-center justify-center rounded-md text-foreground-subtle transition-[background-color,color,box-shadow] duration-200 hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:cursor-not-allowed disabled:opacity-60",
+	navItem:
+		"flex items-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-[background-color,color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
+	navIconItem:
+		"flex items-center justify-center rounded-md p-2.5 transition-[background-color,color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
+	switchRow:
+		"flex items-center justify-between gap-4 rounded-xl px-3 py-3 transition-[background-color,box-shadow] duration-200 hover:bg-surface-muted/70 focus-within:bg-surface-muted/70 focus-within:outline-none focus-within:ring-2 focus-within:ring-focus focus-within:ring-offset-2 focus-within:ring-offset-surface",
+	switchTrack:
+		"relative h-6 w-11 rounded-circle border border-border-strong bg-surface-muted transition-[background-color,border-color] duration-200 peer-checked:border-brand peer-checked:bg-brand after:absolute after:left-[1px] after:top-[1px] after:h-5 after:w-5 after:rounded-circle after:border after:border-border-strong after:bg-surface after:transition-[transform,background-color,border-color] after:duration-200 after:content-[''] peer-checked:after:translate-x-5 peer-checked:after:border-white peer-checked:after:bg-white peer-disabled:opacity-50",
 	badgeBase:
 		"inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium transition-colors duration-200",
 	emptyState:
 		"rounded-xl border border-dashed border-border-strong bg-surface-muted/80 p-6 text-center transition-colors duration-200",
-	focusRing: "focus:outline-none focus:ring-2 focus:ring-focus",
-	focusRingWithOffset: "focus:outline-none focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:ring-offset-canvas",
+	focusRing: "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus",
+	focusRingWithOffset:
+		"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
 	focusWithinRing: "focus-within:border-transparent focus-within:ring-2 focus-within:ring-focus",
 };
 

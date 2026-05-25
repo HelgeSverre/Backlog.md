@@ -2,6 +2,48 @@ import React, { useState, useEffect } from 'react';
 import { apiClient } from '../lib/api';
 import { SuccessToast } from './SuccessToast';
 import type { BacklogConfig } from '../../types';
+import { cx, uiStyles } from '../lib/ui-styles';
+
+interface SettingsToggleProps {
+	label: string;
+	description: string;
+	checked: boolean;
+	onChange: (checked: boolean) => void;
+}
+
+const sectionClassName = cx(uiStyles.panel, 'p-6');
+const fieldClassName = cx(uiStyles.field, 'rounded-lg');
+const selectFieldClassName = cx(uiStyles.field, 'h-10 rounded-lg');
+const textActionButtonClassName = cx(
+	'rounded-md px-2 py-1 text-sm font-medium transition-colors duration-200',
+	uiStyles.focusRingWithOffset,
+);
+const addTextActionButtonClassName = cx(
+	textActionButtonClassName,
+	'text-brand hover:text-brand-emphasis hover:underline',
+);
+const removeTextActionButtonClassName = cx(
+	textActionButtonClassName,
+	'text-danger hover:text-danger-emphasis hover:underline',
+);
+
+const SettingsToggle: React.FC<SettingsToggleProps> = ({ label, description, checked, onChange }) => (
+	<label className={uiStyles.switchRow}>
+		<div>
+			<span className="text-sm font-medium text-foreground-muted">{label}</span>
+			<p className="mt-1 text-sm text-foreground-subtle">{description}</p>
+		</div>
+		<span className="relative inline-flex shrink-0 items-center">
+			<input
+				type="checkbox"
+				checked={checked}
+				onChange={(e) => onChange(e.target.checked)}
+				className="peer sr-only"
+			/>
+			<span aria-hidden="true" className={uiStyles.switchTrack} />
+		</span>
+	</label>
+);
 
 const Settings: React.FC = () => {
 	const [config, setConfig] = useState<BacklogConfig | null>(null);
@@ -145,7 +187,7 @@ const Settings: React.FC = () => {
 
 				<div className="space-y-8">
 					{/* Project Settings */}
-					<div className="bg-surface rounded-lg shadow p-6">
+					<div className={sectionClassName}>
 						<h2 className="text-lg font-semibold text-foreground mb-4">Project Settings</h2>
 						<div className="space-y-4">
 							<div>
@@ -157,11 +199,7 @@ const Settings: React.FC = () => {
 									type="text"
 									value={config.projectName}
 									onChange={(e) => handleInputChange('projectName', e.target.value)}
-									className={`w-full px-3 py-2 border rounded-lg text-foreground bg-surface focus:outline-none focus:ring-2 focus:ring-focus transition-colors duration-200 ${
-										validationErrors.projectName 
-											? 'border-danger' 
-											: 'border-border-strong'
-									}`}
+									className={cx(fieldClassName, validationErrors.projectName ? 'border-danger focus:ring-danger' : undefined)}
 								/>
 								{validationErrors.projectName && (
 									<p className="mt-1 text-sm text-danger">{validationErrors.projectName}</p>
@@ -176,7 +214,7 @@ const Settings: React.FC = () => {
 									id="dateFormat"
 									value={config.dateFormat}
 									onChange={(e) => handleInputChange('dateFormat', e.target.value)}
-									className="w-full h-10 px-3 py-2 border border-border-strong rounded-lg bg-surface text-foreground focus:outline-none focus:ring-2 focus:ring-focus transition-colors duration-200"
+									className={selectFieldClassName}
 								>
 									<option value="yyyy-mm-dd">yyyy-mm-dd</option>
 									<option value="dd/mm/yyyy">dd/mm/yyyy</option>
@@ -187,48 +225,22 @@ const Settings: React.FC = () => {
 					</div>
 
 					{/* Workflow Settings */}
-					<div className="bg-surface rounded-lg shadow p-6">
+					<div className={sectionClassName}>
 						<h2 className="text-lg font-semibold text-foreground mb-4">Workflow Settings</h2>
 						<div className="space-y-4">
-							<div>
-								<label className="flex items-center justify-between">
-									<div>
-										<span className="text-sm font-medium text-foreground-muted">Auto Commit</span>
-										<p className="text-sm text-foreground-subtle mt-1">
-											Automatically commit changes to Git after task operations
-										</p>
-									</div>
-									<div className="relative inline-flex items-center cursor-pointer">
-										<input
-											type="checkbox"
-											checked={config.autoCommit}
-											onChange={(e) => handleInputChange('autoCommit', e.target.checked)}
-											className="sr-only peer"
-										/>
-										<div className="peer h-6 w-11 rounded-circle bg-surface-muted-strong peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-focus peer-checked:bg-brand after:absolute after:top-[2px] after:left-[2px] after:h-5 after:w-5 after:rounded-circle after:border after:border-border-strong after:bg-white after:transition-all after:content-[''] peer-checked:after:translate-x-full peer-checked:after:border-white"></div>
-									</div>
-								</label>
-							</div>
+							<SettingsToggle
+								label="Auto Commit"
+								description="Automatically commit changes to Git after task operations"
+								checked={Boolean(config.autoCommit)}
+								onChange={(checked) => handleInputChange('autoCommit', checked)}
+							/>
 
-							<div>
-								<label className="flex items-center justify-between">
-									<div>
-										<span className="text-sm font-medium text-foreground-muted">Remote Operations</span>
-										<p className="text-sm text-foreground-subtle mt-1">
-											Fetch tasks information from remote branches
-										</p>
-									</div>
-									<div className="relative inline-flex items-center cursor-pointer">
-										<input
-											type="checkbox"
-											checked={config.remoteOperations}
-											onChange={(e) => handleInputChange('remoteOperations', e.target.checked)}
-											className="sr-only peer"
-										/>
-										<div className="peer h-6 w-11 rounded-circle bg-surface-muted-strong peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-focus peer-checked:bg-brand after:absolute after:top-[2px] after:left-[2px] after:h-5 after:w-5 after:rounded-circle after:border after:border-border-strong after:bg-white after:transition-all after:content-[''] peer-checked:after:translate-x-full peer-checked:after:border-white"></div>
-									</div>
-								</label>
-							</div>
+							<SettingsToggle
+								label="Remote Operations"
+								description="Fetch tasks information from remote branches"
+								checked={Boolean(config.remoteOperations)}
+								onChange={(checked) => handleInputChange('remoteOperations', checked)}
+							/>
 
 							<div>
 								<label htmlFor="defaultStatus" className="block text-sm font-medium text-foreground-muted mb-1">
@@ -238,7 +250,7 @@ const Settings: React.FC = () => {
 									id="defaultStatus"
 									value={config.defaultStatus}
 									onChange={(e) => handleInputChange('defaultStatus', e.target.value)}
-									className="w-full h-10 px-3 py-2 border border-border-strong rounded-lg bg-surface text-foreground focus:outline-none focus:ring-2 focus:ring-focus transition-colors duration-200"
+									className={selectFieldClassName}
 								>
 									{statuses.map(status => (
 										<option key={status} value={status}>{status}</option>
@@ -258,7 +270,7 @@ const Settings: React.FC = () => {
 									type="text"
 									value={config.defaultEditor}
 									onChange={(e) => handleInputChange('defaultEditor', e.target.value)}
-									className="w-full px-3 py-2 border border-border-strong rounded-lg text-foreground bg-surface focus:outline-none focus:ring-2 focus:ring-focus transition-colors duration-200"
+									className={fieldClassName}
 									placeholder="e.g., vim, nano, code"
 								/>
 								<p className="mt-1 text-sm text-foreground-subtle">
@@ -269,7 +281,7 @@ const Settings: React.FC = () => {
 					</div>
 
 					{/* Definition of Done Defaults */}
-					<div className="bg-surface rounded-lg shadow p-6">
+					<div className={sectionClassName}>
 						<h2 className="text-lg font-semibold text-foreground mb-2">Definition of Done Defaults</h2>
 						<p className="text-sm text-foreground-subtle mb-4">
 							These checklist items are added to new tasks by default.
@@ -285,7 +297,7 @@ const Settings: React.FC = () => {
 											next[index] = e.target.value;
 											handleInputChange('definitionOfDone', next);
 										}}
-										className="flex-1 px-3 py-2 border border-border-strong rounded-lg text-foreground bg-surface focus:outline-none focus:ring-2 focus:ring-focus transition-colors duration-200"
+										className={cx(fieldClassName, 'flex-1')}
 										placeholder="Checklist item"
 									/>
 									<button
@@ -294,7 +306,7 @@ const Settings: React.FC = () => {
 											const next = (config.definitionOfDone ?? []).filter((_, idx) => idx !== index);
 											handleInputChange('definitionOfDone', next);
 										}}
-										className="px-3 py-2 text-sm text-danger hover:underline"
+										className={removeTextActionButtonClassName}
 									>
 										Remove
 									</button>
@@ -303,7 +315,7 @@ const Settings: React.FC = () => {
 							<button
 								type="button"
 								onClick={() => handleInputChange('definitionOfDone', [...(config.definitionOfDone ?? []), ""])}
-								className="inline-flex items-center px-3 py-2 text-sm font-medium text-brand hover:underline"
+								className={addTextActionButtonClassName}
 							>
 								+ Add item
 							</button>
@@ -311,7 +323,7 @@ const Settings: React.FC = () => {
 					</div>
 
 					{/* Web UI Settings */}
-					<div className="bg-surface rounded-lg shadow p-6">
+					<div className={sectionClassName}>
 						<h2 className="text-lg font-semibold text-foreground mb-4">Web UI Settings</h2>
 						<div className="space-y-4">
 							<div>
@@ -325,41 +337,24 @@ const Settings: React.FC = () => {
 									max="65535"
 									value={config.defaultPort || 6420}
 									onChange={(e) => handleInputChange('defaultPort', parseInt(e.target.value) || 6420)}
-									className={`w-full px-3 py-2 border rounded-lg text-foreground bg-surface focus:outline-none focus:ring-2 focus:ring-focus transition-colors duration-200 ${
-										validationErrors.defaultPort 
-											? 'border-danger' 
-											: 'border-border-strong'
-									}`}
+									className={cx(fieldClassName, validationErrors.defaultPort ? 'border-danger focus:ring-danger' : undefined)}
 								/>
 								{validationErrors.defaultPort && (
 									<p className="mt-1 text-sm text-danger">{validationErrors.defaultPort}</p>
 								)}
 							</div>
 
-							<div>
-								<label className="flex items-center justify-between">
-									<div>
-										<span className="text-sm font-medium text-foreground-muted">Auto Open Browser</span>
-										<p className="text-sm text-foreground-subtle mt-1">
-											Automatically open browser when starting web UI
-										</p>
-									</div>
-									<div className="relative inline-flex items-center cursor-pointer">
-										<input
-											type="checkbox"
-											checked={config.autoOpenBrowser}
-											onChange={(e) => handleInputChange('autoOpenBrowser', e.target.checked)}
-											className="sr-only peer"
-										/>
-										<div className="peer h-6 w-11 rounded-circle bg-surface-muted-strong peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-focus peer-checked:bg-brand after:absolute after:top-[2px] after:left-[2px] after:h-5 after:w-5 after:rounded-circle after:border after:border-border-strong after:bg-white after:transition-all after:content-[''] peer-checked:after:translate-x-full peer-checked:after:border-white"></div>
-									</div>
-								</label>
-							</div>
+							<SettingsToggle
+								label="Auto Open Browser"
+								description="Automatically open browser when starting web UI"
+								checked={Boolean(config.autoOpenBrowser)}
+								onChange={(checked) => handleInputChange('autoOpenBrowser', checked)}
+							/>
 						</div>
 					</div>
 
 					{/* Advanced Settings */}
-					<div className="bg-surface rounded-lg shadow p-6">
+					<div className={sectionClassName}>
 						<h2 className="text-lg font-semibold text-foreground mb-4">Advanced Settings</h2>
 						<div className="space-y-4">
 							<div>
@@ -373,7 +368,7 @@ const Settings: React.FC = () => {
 									max="200"
 									value={config.maxColumnWidth}
 									onChange={(e) => handleInputChange('maxColumnWidth', parseInt(e.target.value) || 80)}
-									className="w-full px-3 py-2 border border-border-strong rounded-lg text-foreground bg-surface focus:outline-none focus:ring-2 focus:ring-focus transition-colors duration-200"
+									className={fieldClassName}
 								/>
 								<p className="mt-1 text-sm text-foreground-subtle">
 									Maximum width for text columns in CLI output
@@ -388,7 +383,7 @@ const Settings: React.FC = () => {
 									id="taskResolutionStrategy"
 									value={config.taskResolutionStrategy}
 									onChange={(e) => handleInputChange('taskResolutionStrategy', e.target.value as 'most_recent' | 'most_progressed')}
-									className="w-full h-10 px-3 py-2 border border-border-strong rounded-lg bg-surface text-foreground focus:outline-none focus:ring-2 focus:ring-focus transition-colors duration-200"
+									className={selectFieldClassName}
 								>
 									<option value="most_recent">Most Recent</option>
 									<option value="most_progressed">Most Progressed</option>
@@ -409,7 +404,7 @@ const Settings: React.FC = () => {
 									max="10"
 									value={config.zeroPaddedIds || 0}
 									onChange={(e) => handleInputChange('zeroPaddedIds', parseInt(e.target.value) || 0)}
-									className="w-full px-3 py-2 border border-border-strong rounded-lg text-foreground bg-surface focus:outline-none focus:ring-2 focus:ring-focus transition-colors duration-200"
+									className={fieldClassName}
 								/>
 								<p className="mt-1 text-sm text-foreground-subtle">
 									Number of digits for ID padding (0 = disabled, 3 = task-001, 4 = task-0001)
@@ -438,14 +433,14 @@ const Settings: React.FC = () => {
 							<button
 								onClick={handleCancel}
 								disabled={!hasUnsavedChanges || saving}
-								className="px-4 py-2 text-foreground-muted bg-surface border border-border-strong rounded-lg hover:bg-surface-muted focus:outline-none focus:ring-2 focus:ring-focus disabled:opacity-50 transition-colors duration-200"
+								className={cx(uiStyles.secondaryButton, "px-4 py-2 disabled:opacity-50")}
 							>
 								Cancel
 							</button>
 							<button
 								onClick={handleSave}
 								disabled={!hasUnsavedChanges || saving}
-								className="px-4 py-2 bg-brand text-foreground-inverse rounded-lg hover:bg-brand-emphasis focus:outline-none focus:ring-2 focus:ring-focus disabled:opacity-50 transition-colors duration-200"
+								className={cx(uiStyles.primaryButton, "px-4 py-2 disabled:opacity-50")}
 							>
 								{saving ? 'Saving...' : 'Save Changes'}
 							</button>

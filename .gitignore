@@ -64,5 +64,6 @@ tmp/
 
 # Performance benchmark artifacts
 test-benchmark-report.json
+browser/perf/
 
 .conductor

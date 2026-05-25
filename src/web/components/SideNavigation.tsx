@@ -15,12 +15,48 @@ import { SidebarSkeleton } from './LoadingSpinner';
 import { sanitizeUrlTitle } from '../utils/urlHelpers';
 import { getWebVersion } from '../utils/version';
 import { apiClient } from '../lib/api';
+import { cx, uiStyles } from '../lib/ui-styles';
 
 // Utility functions for ID transformations
 const stripIdPrefix = (id: string): string => {
 	// Remove any prefix pattern: letters followed by dash (task-, doc-, decision-, JIRA-, etc.)
 	return id.replace(/^[a-zA-Z]+-/, '');
 };
+
+const navigationItemClassName = (isActive: boolean): string =>
+	cx(
+		uiStyles.navItem,
+		isActive
+			? 'bg-brand-soft text-brand'
+			: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground',
+	);
+
+const navigationSectionItemClassName = (isActive: boolean): string =>
+	cx(navigationItemClassName(isActive), 'space-x-3 px-3 py-2');
+
+const navigationIconItemClassName = (isActive: boolean): string =>
+	cx(
+		uiStyles.navIconItem,
+		isActive
+			? 'bg-brand-soft text-brand'
+			: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground',
+	);
+
+const sidebarSearchResultClassName = cx(
+	uiStyles.navItem,
+	'space-x-3 px-3 py-2 text-foreground hover:bg-surface-muted',
+);
+
+const sidebarSectionIconButtonClassName = cx(uiStyles.subtleIconButton, 'h-7 w-7 p-0');
+const sidebarSearchButtonClassName = cx(uiStyles.subtleIconButton, 'p-2');
+const sidebarSearchClearButtonClassName = cx(
+	uiStyles.subtleIconButton,
+	'absolute right-1 top-1/2 h-7 w-7 -translate-y-1/2 p-0',
+);
+const sidebarCollapseHandleClassName = cx(
+	uiStyles.subtleIconButton,
+	'absolute -right-3 top-1/2 z-10 h-6 w-6 -translate-y-1/2 rounded-circle border border-border bg-surface p-0 shadow-sm hover:shadow-md',
+);
 
 // Icon components for better semantics and performance
 const Icons = {
@@ -335,8 +371,9 @@ const SideNavigation = memo(function SideNavigation({
 			<div className={`${isCollapsed ? 'px-2' : 'px-3'} relative flex h-16 items-center border-b border-border`}>
 				{/* Collapse Toggle Button - Always positioned on the border */}
 				<button
+					type="button"
 					onClick={toggleCollapse}
-					className="absolute -right-3 top-1/2 z-10 flex h-6 w-6 -translate-y-1/2 transform items-center justify-center rounded-circle border border-border bg-surface text-foreground-subtle shadow-sm transition-all duration-200 hover:shadow-md hover:text-foreground-muted"
+					className={sidebarCollapseHandleClassName}
 					aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
 					title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
 				>
@@ -345,7 +382,7 @@ const SideNavigation = memo(function SideNavigation({
 				
 				{!isCollapsed ? (
 					<div className="flex items-center w-full">
-						<div className="relative flex-1">
+						<div className={cx(uiStyles.searchFieldShell, 'flex-1')}>
 							<div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-foreground-subtle">
 								<Icons.Search />
 							</div>
@@ -355,12 +392,14 @@ const SideNavigation = memo(function SideNavigation({
 								placeholder="Search (⌘K)..."
 								value={searchQuery}
 								onChange={(e) => setSearchQuery(e.target.value)}
-								className="h-9 w-full rounded-lg border border-border-strong bg-surface py-2 pl-10 pr-8 text-sm text-foreground placeholder-foreground-subtle transition-colors duration-200 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-focus"
+								className={cx(uiStyles.searchFieldInput, 'pl-10 pr-8')}
 							/>
 								{searchQuery && (
 									<button
+										type="button"
 										onClick={() => setSearchQuery('')}
-										className="absolute inset-y-0 right-0 pr-3 flex items-center text-foreground-subtle hover:text-foreground-muted transition-colors duration-200"
+										className={sidebarSearchClearButtonClassName}
+										aria-label="Clear search"
 									>
 										<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 											<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -372,8 +411,9 @@ const SideNavigation = memo(function SideNavigation({
 				) : (
 						<div className="flex items-center justify-center">
 							<button
+								type="button"
 								onClick={() => setIsCollapsed(false)}
-								className="flex items-center justify-center rounded-lg p-2 text-foreground-muted transition-colors duration-200 hover:bg-surface-muted"
+								className={sidebarSearchButtonClassName}
 								title="Search (⌘K)"
 							>
 								<Icons.Search />
@@ -418,7 +458,7 @@ const SideNavigation = memo(function SideNavigation({
 								<NavLink
 									key={`${result.type}-${item.id}-${index}`}
 									to={getResultLink()}
-									className="flex items-center space-x-3 rounded-lg px-3 py-2 text-sm text-foreground transition-colors duration-200 hover:bg-surface-muted"
+									className={sidebarSearchResultClassName}
 								>
 									{getResultIcon()}
 									<div className="flex-1 min-w-0">
@@ -467,8 +507,9 @@ const SideNavigation = memo(function SideNavigation({
 							<p className="mb-2 text-sm text-danger">Failed to load navigation</p>
 								{onRetry && (
 									<button
+										type="button"
 										onClick={onRetry}
-										className="rounded bg-danger px-3 py-1 text-xs text-foreground-inverse transition-colors duration-200 hover:bg-danger-emphasis"
+										className={cx(uiStyles.dangerButton, 'px-3 py-1 text-xs')}
 									>
 										Retry
 									</button>
@@ -493,13 +534,7 @@ const SideNavigation = memo(function SideNavigation({
 						{/* Board Navigation */}
 						<NavLink
 							to="/"
-							className={({ isActive }) =>
-								`flex items-center rounded-lg px-2.5 py-1.5 transition-colors duration-200 ${
-									isActive
-										? 'bg-brand-soft text-brand font-medium'
-										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
-								}`
-							}
+							className={({ isActive }) => navigationItemClassName(isActive)}
 						>
 							<Icons.Board />
 							<span className="ml-2.5 text-sm font-medium">Kanban Board</span>
@@ -508,13 +543,7 @@ const SideNavigation = memo(function SideNavigation({
 						{/* Tasks Navigation */}
 						<NavLink
 							to="/tasks"
-							className={({ isActive }) =>
-								`flex items-center rounded-lg px-2.5 py-1.5 transition-colors duration-200 ${
-									isActive
-										? 'bg-brand-soft text-brand font-medium'
-										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
-								}`
-							}
+							className={({ isActive }) => navigationItemClassName(isActive)}
 						>
 							<Icons.List />
 							<span className="ml-2.5 text-sm font-medium">All Tasks</span>
@@ -523,13 +552,7 @@ const SideNavigation = memo(function SideNavigation({
 						{/* Milestones Navigation */}
 						<NavLink
 							to="/milestones"
-							className={({ isActive }) =>
-								`flex items-center rounded-lg px-2.5 py-1.5 transition-colors duration-200 ${
-									isActive
-										? 'bg-brand-soft text-brand font-medium'
-										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
-								}`
-							}
+							className={({ isActive }) => navigationItemClassName(isActive)}
 						>
 							<Icons.Milestone />
 							<span className="ml-2.5 text-sm font-medium">Milestones</span>
@@ -538,13 +561,7 @@ const SideNavigation = memo(function SideNavigation({
 						{/* Drafts Navigation */}
 						<NavLink
 							to="/drafts"
-							className={({ isActive }) =>
-								`flex items-center rounded-lg px-2.5 py-1.5 transition-colors duration-200 ${
-									isActive
-										? 'bg-brand-soft text-brand font-medium'
-										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
-								}`
-							}
+							className={({ isActive }) => navigationItemClassName(isActive)}
 						>
 							<Icons.Draft />
 							<span className="ml-2.5 text-sm font-medium">Drafts</span>
@@ -553,13 +570,7 @@ const SideNavigation = memo(function SideNavigation({
 						{/* Statistics Navigation */}
 						<NavLink
 							to="/statistics"
-							className={({ isActive }) =>
-								`flex items-center rounded-lg px-2.5 py-1.5 transition-colors duration-200 ${
-									isActive
-										? 'bg-brand-soft text-brand font-medium'
-										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
-								}`
-							}
+							className={({ isActive }) => navigationItemClassName(isActive)}
 						>
 							<Icons.Statistics />
 							<span className="ml-2.5 text-sm font-medium">Statistics</span>
@@ -577,9 +588,11 @@ const SideNavigation = memo(function SideNavigation({
 							<div className="flex items-center justify-between mb-4">
 									<div className="flex items-center space-x-3">
 										<button
+											type="button"
 											onClick={() => setIsDocsCollapsed(!isDocsCollapsed)}
-											className="p-1 text-foreground-subtle hover:text-foreground-muted rounded transition-colors duration-200"
+											className={sidebarSectionIconButtonClassName}
 											title={isDocsCollapsed ? "Expand documents" : "Collapse documents"}
+											aria-expanded={!isDocsCollapsed}
 										>
 											{isDocsCollapsed ? <Icons.ChevronRight /> : <Icons.ChevronDown />}
 									</button>
@@ -587,8 +600,9 @@ const SideNavigation = memo(function SideNavigation({
 									<span className="text-sm font-semibold uppercase tracking-wider text-foreground-muted whitespace-nowrap">Documents ({docs.length})</span>
 								</div>
 									<button
+										type="button"
 										onClick={handleCreateDocument}
-										className="rounded p-1 text-foreground-subtle transition-colors duration-200 hover:bg-surface-muted hover:text-foreground-muted"
+										className={sidebarSectionIconButtonClassName}
 										title="Create new document"
 									>
 										<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -608,13 +622,7 @@ const SideNavigation = memo(function SideNavigation({
 											<NavLink
 												key={doc.id}
 												to={`/documentation/${stripIdPrefix(doc.id)}/${sanitizeUrlTitle(doc.title)}`}
-												className={({ isActive }) =>
-													`flex items-center space-x-3 px-3 py-2 text-sm rounded-lg transition-colors duration-200 ${
-														isActive
-															? 'bg-brand-soft text-brand font-medium'
-															: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
-													}`
-												}
+												className={({ isActive }) => navigationSectionItemClassName(isActive)}
 											>
 												<span className="text-foreground-subtle"><Icons.DocumentPage /></span>
 												<span className="truncate">{doc.title}</span>
@@ -633,9 +641,11 @@ const SideNavigation = memo(function SideNavigation({
 							<div className="flex items-center justify-between mb-4">
 									<div className="flex items-center space-x-3">
 										<button
+											type="button"
 											onClick={() => setIsDecisionsCollapsed(!isDecisionsCollapsed)}
-											className="p-1 text-foreground-subtle hover:text-foreground-muted rounded transition-colors duration-200"
+											className={sidebarSectionIconButtonClassName}
 											title={isDecisionsCollapsed ? "Expand decisions" : "Collapse decisions"}
+											aria-expanded={!isDecisionsCollapsed}
 										>
 											{isDecisionsCollapsed ? <Icons.ChevronRight /> : <Icons.ChevronDown />}
 									</button>
@@ -667,13 +677,7 @@ const SideNavigation = memo(function SideNavigation({
 											<NavLink
 												key={decision.id}
 												to={`/decisions/${stripIdPrefix(decision.id)}/${sanitizeUrlTitle(decision.title)}`}
-												className={({ isActive }) =>
-													`flex items-center space-x-3 px-3 py-2 text-sm rounded-lg transition-colors duration-200 ${
-														isActive
-															? 'bg-brand-soft text-brand font-medium'
-															: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
-													}`
-												}
+												className={({ isActive }) => navigationSectionItemClassName(isActive)}
 											>
 												<span className="text-foreground-subtle"><Icons.DecisionPage /></span>
 												<span className="truncate">{decision.title}</span>
@@ -692,13 +696,7 @@ const SideNavigation = memo(function SideNavigation({
 							to="/"
 							data-tooltip-id="sidebar-tooltip"
 							data-tooltip-content="Kanban Board"
-							className={({ isActive }) =>
-								`flex items-center justify-center rounded-md p-2.5 transition-colors duration-200 ${
-									isActive
-										? 'bg-brand-soft text-brand'
-										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
-								}`
-							}
+							className={({ isActive }) => navigationIconItemClassName(isActive)}
 						>
 							<div className="w-6 h-6 flex items-center justify-center">
 								<Icons.Board />
@@ -708,13 +706,7 @@ const SideNavigation = memo(function SideNavigation({
 							to="/tasks"
 							data-tooltip-id="sidebar-tooltip"
 							data-tooltip-content="All Tasks"
-							className={({ isActive }) =>
-								`flex items-center justify-center rounded-md p-2.5 transition-colors duration-200 ${
-									isActive
-										? 'bg-brand-soft text-brand'
-										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
-								}`
-							}
+							className={({ isActive }) => navigationIconItemClassName(isActive)}
 						>
 							<div className="w-6 h-6 flex items-center justify-center">
 								<Icons.List />
@@ -725,13 +717,7 @@ const SideNavigation = memo(function SideNavigation({
 							to="/drafts"
 							data-tooltip-id="sidebar-tooltip"
 							data-tooltip-content="Drafts"
-							className={({ isActive }) =>
-								`flex items-center justify-center rounded-md p-2.5 transition-colors duration-200 ${
-									isActive
-										? 'bg-brand-soft text-brand'
-										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
-								}`
-							}
+							className={({ isActive }) => navigationIconItemClassName(isActive)}
 						>
 							<div className="w-6 h-6 flex items-center justify-center">
 								<Icons.Draft />
@@ -742,13 +728,7 @@ const SideNavigation = memo(function SideNavigation({
 							to="/milestones"
 							data-tooltip-id="sidebar-tooltip"
 							data-tooltip-content="Milestones"
-							className={({ isActive }) =>
-								`flex items-center justify-center rounded-md p-2.5 transition-colors duration-200 ${
-									isActive
-										? 'bg-brand-soft text-brand'
-										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
-								}`
-							}
+							className={({ isActive }) => navigationIconItemClassName(isActive)}
 						>
 							<div className="w-6 h-6 flex items-center justify-center">
 								<Icons.Milestone />
@@ -759,47 +739,35 @@ const SideNavigation = memo(function SideNavigation({
 							to="/statistics"
 							data-tooltip-id="sidebar-tooltip"
 							data-tooltip-content="Statistics"
-							className={({ isActive }) =>
-								`flex items-center justify-center rounded-md p-2.5 transition-colors duration-200 ${
-									isActive
-										? 'bg-brand-soft text-brand'
-										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
-								}`
-							}
+							className={({ isActive }) => navigationIconItemClassName(isActive)}
 						>
 							<div className="w-6 h-6 flex items-center justify-center">
 								<Icons.Statistics />
 							</div>
 						</NavLink>
 						<button
+							type="button"
 							onClick={() => {
 								setIsCollapsed(false);
 								setIsDocsCollapsed(false);
 							}}
 								data-tooltip-id="sidebar-tooltip"
 								data-tooltip-content="Documentation"
-								className={`flex w-full items-center justify-center rounded-md p-2.5 transition-colors duration-200 ${
-									location.pathname.startsWith('/documentation')
-										? 'bg-brand-soft text-brand'
-										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
-								}`}
+								className={cx('flex w-full', navigationIconItemClassName(location.pathname.startsWith('/documentation')))}
 						>
 							<div className="w-6 h-6 flex items-center justify-center">
 								<Icons.Document />
 							</div>
 						</button>
 						<button
+							type="button"
 							onClick={() => {
 								setIsCollapsed(false);
 								setIsDecisionsCollapsed(false);
 							}}
 								data-tooltip-id="sidebar-tooltip"
 								data-tooltip-content="Decisions"
-								className={`flex w-full items-center justify-center rounded-md p-2.5 transition-colors duration-200 ${
-									location.pathname.startsWith('/decisions')
-										? 'bg-brand-soft text-brand'
-										: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
-								}`}
+								className={cx('flex w-full', navigationIconItemClassName(location.pathname.startsWith('/decisions')))}
 						>
 							<div className="w-6 h-6 flex items-center justify-center">
 								<Icons.Decision />
@@ -814,13 +782,7 @@ const SideNavigation = memo(function SideNavigation({
 				{!isCollapsed ? (
 					<NavLink
 						to="/settings"
-						className={({ isActive }) =>
-							`flex items-center rounded-lg px-2.5 py-1.5 transition-colors duration-200 ${
-								isActive
-									? 'bg-brand-soft text-brand font-medium'
-									: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
-							}`
-						}
+						className={({ isActive }) => navigationItemClassName(isActive)}
 					>
 						<Icons.DocumentSettings />
 						<span className="ml-2.5 text-sm font-medium">Settings</span>
@@ -833,13 +795,7 @@ const SideNavigation = memo(function SideNavigation({
 						to="/settings"
 						data-tooltip-id="sidebar-tooltip"
 						data-tooltip-content="Settings"
-						className={({ isActive }) =>
-							`flex items-center justify-center rounded-md p-2.5 transition-colors duration-200 ${
-								isActive
-									? 'bg-brand-soft text-brand'
-									: 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
-							}`
-						}
+						className={({ isActive }) => navigationIconItemClassName(isActive)}
 					>
 						<div className="w-6 h-6 flex items-center justify-center">
 							<Icons.DocumentSettings />

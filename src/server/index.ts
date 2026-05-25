@@ -1484,8 +1484,9 @@ export class BacklogServer {
 
 	private async handleGetStatistics(): Promise<Response> {
 		try {
-			// Load tasks using the same logic as CLI overview
-			const { tasks, drafts, statuses } = await this.core.loadAllTasksForStatistics();
+			// Use optimized method that only loads current branch tasks
+			// This is much faster than loadAllTasksForStatistics for statistics
+			const { tasks, drafts, statuses } = await this.core.loadTasksForStatistics();
 
 			// Calculate statistics using the exact same function as CLI
 			const statistics = getTaskStatistics(tasks, drafts, statuses);

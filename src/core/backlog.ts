@@ -2555,6 +2555,21 @@ export class Core {
 	}
 
 	/**
+	 * Load tasks optimized for statistics - only current branch, no cross-branch operations
+	 * Much faster than loadAllTasksForStatistics for statistics calculation
+	 */
+	async loadTasksForStatistics(): Promise<{ tasks: Task[]; drafts: Task[]; statuses: string[] }> {
+		const config = await this.fs.loadConfig();
+		const statuses = (config?.statuses || DEFAULT_STATUSES) as string[];
+
+		// Only load current branch tasks - no expensive cross-branch operations
+		const tasks = await this.listTasksWithMetadata();
+		const drafts = await this.fs.listDrafts();
+
+		return { tasks, drafts, statuses };
+	}
+
+	/**
 	 * Load all tasks with cross-branch support
 	 * This is the single entry point for loading tasks across all interfaces
 	 */

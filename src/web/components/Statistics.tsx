@@ -40,11 +40,7 @@ const Statistics: React.FC<StatisticsProps> = ({
 				
 				// Loading messages that reflect actual backend operations
 				const loadingMessages = [
-					'Building statistics...',
-					'Loading local tasks...',
-					'Loading completed tasks...',
-					'Merging tasks...',
-					'Checking task states across branches...',
+					'Loading current branch tasks...',
 					'Loading drafts...',
 					'Calculating statistics...'
 				];
@@ -61,7 +57,7 @@ const Statistics: React.FC<StatisticsProps> = ({
 					}
 					messageIndex++;
 					setLoadingMessage(loadingMessages[messageIndex] || '');
-				}, 800); // 800ms so users can actually read each message
+				}, 600); // 600ms for faster progression with fewer messages
 
 				// Fetch data (this happens in parallel with message cycling)
 				const data = await apiClient.fetchStatistics();

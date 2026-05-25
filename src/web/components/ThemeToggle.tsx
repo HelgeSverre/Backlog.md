@@ -1,18 +1,20 @@
-import React from 'react';
-import { useTheme } from '../contexts/ThemeContext';
+import React from "react";
+import { uiStyles } from "../lib/ui-styles";
+import { useTheme } from "../contexts/ThemeContext";
 
 const ThemeToggle: React.FC = () => {
 	const { theme, toggleTheme } = useTheme();
 
-		return (
-			<button
-				onClick={toggleTheme}
-				className="rounded-md p-1.5 hover:bg-surface-muted transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:ring-offset-canvas"
-				aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-				title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-			>
-			{theme === 'light' ? (
-				// Moon icon - show when in light mode (to switch to dark)
+	return (
+		<button
+			type="button"
+			onClick={toggleTheme}
+			className={`${uiStyles.subtleIconButton} focus-visible:ring-offset-surface`}
+			aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+			aria-pressed={theme === "dark"}
+			title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+		>
+			{theme === "light" ? (
 				<svg
 					className="h-[18px] w-[18px] text-foreground-muted"
 					fill="currentColor"
@@ -22,7 +24,6 @@ const ThemeToggle: React.FC = () => {
 					<path d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
 				</svg>
 			) : (
-				// Sun icon - show when in dark mode (to switch to light)
 				<svg
 					className="h-[18px] w-[18px] text-foreground-muted"
 					fill="currentColor"
