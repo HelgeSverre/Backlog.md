@@ -1,0 +1,3 @@
+[mcp_servers."chrome devtools mcp"]
+command = "npx"
+args = [ "-y", "chrome-devtools-mcp" ]

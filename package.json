@@ -1,23 +1,12 @@
 {
 	"name": "backlog.md",
 	"version": "1.44.0",
-	"type": "module",
+	"author": "Alex Gavrilescu (https://github.com/MrLesk)",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/MrLesk/Backlog.md.git"
+	},
 	"module": "src/cli.ts",
-	"files": [
-		"scripts/*.cjs",
-		"README.md",
-		"LICENSE"
-	],
-	"bin": {
-		"backlog": "scripts/cli.cjs"
-	},
-	"optionalDependencies": {
-		"backlog.md-darwin-arm64": "^1.45.1",
-		"backlog.md-darwin-x64": "^1.45.1",
-		"backlog.md-linux-arm64": "^1.45.1",
-		"backlog.md-linux-x64": "^1.45.1",
-		"backlog.md-windows-x64": "^1.45.1"
-	},
 	"devDependencies": {
 		"@biomejs/biome": "2.3.11",
 		"@clack/core": "1.0.1",
@@ -49,6 +38,46 @@
 		"tailwindcss": "4.1.18",
 		"proper-lockfile": "4.1.2"
 	},
+	"optionalDependencies": {
+		"backlog.md-darwin-arm64": "^1.45.1",
+		"backlog.md-darwin-x64": "^1.45.1",
+		"backlog.md-linux-arm64": "^1.45.1",
+		"backlog.md-linux-x64": "^1.45.1",
+		"backlog.md-windows-x64": "^1.45.1"
+	},
+	"bin": {
+		"backlog": "scripts/cli.cjs"
+	},
+	"bugs": {
+		"url": "https://github.com/MrLesk/Backlog.md/issues"
+	},
+	"files": [
+		"scripts/*.cjs",
+		"README.md",
+		"LICENSE"
+	],
+	"homepage": "https://backlog.md",
+	"keywords": [
+		"cli",
+		"markdown",
+		"kanban",
+		"task",
+		"project-management",
+		"backlog",
+		"agents"
+	],
+	"license": "MIT",
+	"lint-staged": {
+		"package.json": [
+			"biome check --write --files-ignore-unknown=true"
+		],
+		"*.json": [
+			"biome check --write --files-ignore-unknown=true"
+		],
+		"{src,scripts}/**/*.{ts,js,cjs}": [
+			"biome check --write --files-ignore-unknown=true"
+		]
+	},
 	"scripts": {
 		"test": "bun test",
 		"format": "biome format --write .",
@@ -64,38 +93,12 @@
 		"update-nix": "sh scripts/update-nix.sh",
 		"postinstall": "sh -c 'command -v bun2nix >/dev/null 2>&1 && bun2nix -o bun.nix || (command -v nix >/dev/null 2>&1 && nix --extra-experimental-features \"nix-command flakes\" run github:baileyluTCD/bun2nix/85d692d68a5345d868d3bb1158b953d2996d70f7 -- -o bun.nix || true)'"
 	},
-	"lint-staged": {
-		"package.json": [
-			"biome check --write --files-ignore-unknown=true"
-		],
-		"*.json": [
-			"biome check --write --files-ignore-unknown=true"
-		],
-		"{src,scripts}/**/*.{ts,js,cjs}": [
-			"biome check --write --files-ignore-unknown=true"
-		]
-	},
-	"author": "Alex Gavrilescu (https://github.com/MrLesk)",
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/MrLesk/Backlog.md.git"
-	},
-	"bugs": {
-		"url": "https://github.com/MrLesk/Backlog.md/issues"
-	},
-	"homepage": "https://backlog.md",
-	"keywords": [
-		"cli",
-		"markdown",
-		"kanban",
-		"task",
-		"project-management",
-		"backlog",
-		"agents"
-	],
-	"license": "MIT",
 	"trustedDependencies": [
 		"@biomejs/biome",
 		"node-pty"
-	]
+	],
+	"type": "module",
+	"dependencies": {
+		"@tanstack/react-query-devtools": "^5.100.14"
+	}
 }
