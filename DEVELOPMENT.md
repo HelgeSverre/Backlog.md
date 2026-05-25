@@ -20,6 +20,25 @@ Format and lint:
 npx biome check .
 ```
 
+### Browser UI development
+
+Run the browser UI with Bun's fullstack dev server hot reloading and Tailwind CSS autocompilation:
+
+```bash
+bun run dev:browser
+```
+
+Pass normal `backlog browser` options after `--`:
+
+```bash
+bun run dev:browser -- --port 8080 --no-open
+```
+
+This command starts two long-running processes:
+
+- `NODE_ENV=development bun --hot src/cli.ts browser ...` for Bun HTML-route HMR and server hot reloads.
+- Tailwind CSS in `--watch=always` mode, compiling `src/web/styles/source.css` to `src/web/styles/style.css`.
+
 For contribution guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## MCP Development Setup

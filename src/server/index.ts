@@ -297,9 +297,10 @@ export class BacklogServer {
 
 		try {
 			await this.ensureServicesReady();
+			const isDevelopment = process.env.NODE_ENV === "development";
 			const serveOptions = {
 				port: finalPort,
-				development: process.env.NODE_ENV === "development",
+				development: isDevelopment ? { hmr: true, console: true } : false,
 				routes: {
 					"/": indexHtml,
 					"/tasks": indexHtml,
