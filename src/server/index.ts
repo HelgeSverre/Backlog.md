@@ -1,6 +1,7 @@
 import { dirname, join } from "node:path";
 import type { Server, ServerWebSocket } from "bun";
 import { $ } from "bun";
+import getPort, { portNumbers } from "get-port";
 import { Core } from "../core/backlog.ts";
 import type { ContentStore } from "../core/content-store.ts";
 import { initializeProject } from "../core/init.ts";
@@ -14,6 +15,7 @@ import { getVersion } from "../utils/version.ts";
 // Regex pattern to match any prefix (letters followed by dash)
 const PREFIX_PATTERN = /^[a-zA-Z]+-/i;
 const DEFAULT_PREFIX = "task-";
+const DEFAULT_WEB_UI_PORT = 6420;
 
 /**
  * Strip any prefix from an ID (e.g., "task-123" -> "123", "JIRA-456" -> "456")
@@ -280,8 +282,12 @@ export class BacklogServer {
 		// Load config (migration is handled globally by CLI)
 		const config = await this.core.filesystem.loadConfig();
 
-		// Use config default port if no port specified
-		const finalPort = port ?? config?.defaultPort ?? 6420;
+		const preferredPort = port ?? config?.defaultPort ?? DEFAULT_WEB_UI_PORT;
+		const portCandidates =
+			preferredPort >= 1024 && preferredPort < 65535
+				? portNumbers(preferredPort, Math.min(preferredPort + 100, 65535))
+				: preferredPort;
+		const finalPort = await getPort({ port: portCandidates });
 		this.projectName = config?.projectName || "Untitled Project";
 
 		// Check if browser should open (config setting or CLI override)

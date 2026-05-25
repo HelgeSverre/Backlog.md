@@ -33,6 +33,7 @@
 		"@uiw/react-md-editor": "4.0.11",
 		"commander": "14.0.2",
 		"fuse.js": "7.1.0",
+		"get-port": "^7.2.0",
 		"gray-matter": "4.0.3",
 		"husky": "9.1.7",
 		"install": "0.13.0",
