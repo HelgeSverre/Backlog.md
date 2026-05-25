@@ -38,8 +38,8 @@ export default function MermaidMarkdown({ source }: Props) {
 	}, [safeSource]);
 
 	return (
-		<div ref={ref} className="wmde-markdown">
-			<MDEditor.Markdown source={safeSource} />
+		<div ref={ref} className="wmde-markdown p-6" >
+			<MDEditor.Markdown  source={safeSource} />
 		</div>
 	);
 }
